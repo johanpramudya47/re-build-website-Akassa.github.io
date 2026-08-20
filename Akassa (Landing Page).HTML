@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html>
+<html>
+<head>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1" />
+    <meta charset="utf-8" />
+
+    <!-- Font Awesome untuk icon -->
+    <link rel="stylesheet" 
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" 
+          href="css/nav bar.css" />
+    <link rel="stylesheet" 
+          href="css/footer.css" />
+    <link href="css/Akassa (Landing Page).css" 
+          rel="stylesheet" />
+    <!-- TAMBAHKAN Galeri Venue.css UNTUK LIGHTBOX -->
+    <link href="css/Galeri Venue.css" 
+          rel="stylesheet" />
+
+    <!-- JAVASCRIPT - URUTAN PENTING! -->
+    <!-- 1. Navbar Base -->
+    <script src="javascript/Navbar.js"></script>
+    <!-- 2. Navbar Landing (khusus) -->
+    <script src="javascript/Navbar-Landing.js"></script>
+    <!-- 3. Data Venue (SUMBER DATA) -->
+    <script src="javascript/Galeri Venue.js"></script>
+    <!-- 4. Footer -->
+    <script src="javascript/footer.js"></script>
+    <!-- 5. Landing Page (terakhir, menggunakan data dari Galeri Venue.js) -->
+    <script src="javascript/Landing Page.js"></script>
+</head>
+<body>
+
+    <!-- ============================================================
+    NAVBAR
+    ============================================================ -->
+    <header>
+        <nav class="navbar">
+            <a href="Landing Page.HTML"
+               class="navbar-logo-link">
+                <img class="navbar-logo"
+                     src="assets/images/logo/Logo Akassa.PNG"
+                     alt="akassa-logo" />
+            </a>
+            <a href="#home"
+               onclick="smoothScrollTo('home');
+                        return false;">Beranda</a>
+            <a href="#services"
+               onclick="smoothScrollTo('services');
+                        return false;">Pelayanan kami</a>
+            <a href="#about"
+               onclick="smoothScrollTo('about');
+                       return false;">Tentang kami</a>
+            <div class="expant-arrow">
+                <div class="collapsed-arrow">
+                    <div class="collapsed-arrow"></div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ============================================================
+    POSTER (BERANDA)
+    ============================================================ -->
+    <div class="poster-atas" 
+         id="home">
+        <div class="poster-container">
+            <img class="poster-atas-bg"
+                 src="assets/images/backgrounds/Banner-Welcome-To.webp"
+                 alt="poster-selamat-datang" />
+            <div class="poster-content">
+                <h1>Selamat Datang Di</h1>
+                <img class="poster-logo"
+                     src="assets/images/logo/Logo Akassa.PNG"
+                     alt="akassa-logo" />
+                <h2 href="#management"
+                    onclick="smoothScrollTo('management');
+                             return false;"
+                    class="btn-reservasi">Tanya &amp; Reservasi</h2>
+                <p>
+                    <h3>Buat pernikahan anda melebihi ekspektasi</h3>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    KATA SAMBUTAN
+    ============================================================ -->
+    <div class="kata-sambutan">
+        <div class="kata-sambutan-container">
+            <div class="kata-sambutan-judul">
+                Yang terhormat, Para Pasangan!
+            </div>
+            <div class="kata-sambutan-isi">
+                Kami adalah <b>Akassa Wedding Organizer</b>
+                Akassa adalah penyelenggara pernikahan yang berlokasi di Bandung sejak 2004 dan sempat me-rebrand dari Mazaya Wedding Organizer di 2021. Akassa datang dengan tim yang profesional, solid, dan dapat diandalkan. dimulai dari hari persiapan untuk hari spesial mu, dan selalu menyediakan laporan akhir pasca acara. Kami hadir untuk mengakomodasi setiap detil dengan rapi, dengan kredibilitas dan pengalaman yang sudah dimiliki sejak masih dikenal dengan nama Mazaya. Pernikahan anda hanya terjadi sekali, mari buat melebihi ekspektasi bersama kami, <b>Akassa Wedding Organizer</b>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    FOTO POLAROID
+    ============================================================ -->
+    <div class="foto-polaroid">
+        <div class="foto-polaroid-container">
+            <img class="foto-polaroid-isi-1"
+                 src="assets/images/photos/Vintage Simple Polaroid Photo Instagram Story 2 1.png"
+                 alt="" />
+            <img class="foto-polaroid-isi-2"
+                 src="assets/images/photos/Vintage Simple Polaroid Photo Instagram Story 4.png"
+                 alt="" />
+            <img class="foto-polaroid-isi-3"
+                 src="assets/images/photos/Vintage Simple Polaroid Photo Instagram Story3 1.png"
+                 alt="" />
+        </div>
+    </div>
+
+    <!-- ============================================================
+    MANAGEMENT KAMI
+    ============================================================ -->
+    <div class="management-kami"
+         id="management">
+        <div class="management-kami-container">
+            <div class="management-kami-judul">
+                <b>Management Kami</b>
+            </div>
+            <div class="management-kami-foto">
+                <div class="management-kami-foto-container">
+
+                    <div class="management-item">
+                        <img class="achmad-satari"
+                             src="assets/images/photos/petinggi management/Achmad Satari/image 8.png"
+                             alt="achmad-satari" />
+                        <button class="whatsapp-box management-wa-btn" 
+                                data-contact="achmad"
+                                onclick="openManagementWhatsApp('achmad')">
+                            <img class="logo-whatsapp"
+                                 src="assets/images/logo/sosmed/whatsapp (mini res).png"
+                                 alt="logo-whatsapp" />
+                            WhatsApp
+                        </button>
+                    </div>
+
+                    <div class="management-item">
+                        <img class="raisa-rachmad-hadi"
+                             src="assets/images/photos/petinggi management/Raisa Rachmat/image 7.png"
+                             alt="raisa-rachmad-hadi" />
+                        <button class="whatsapp-box management-wa-btn" 
+                                data-contact="raisa"
+                                onclick="openManagementWhatsApp('raisa')">
+                            <img class="logo-whatsapp"
+                                 src="assets/images/logo/sosmed/whatsapp (mini res).png"
+                                 alt="logo-whatsapp" />
+                            WhatsApp
+                        </button>
+                    </div>
+
+                    <div class="management-item">
+                        <img class="r-hasan-almusthafa"
+                             src="assets/images/photos/petinggi management/Hasan Almustafa/image 6.png"
+                             alt="r-hasan-almusthafa" />
+                        <button class="whatsapp-box management-wa-btn" 
+                                data-contact="hasan"
+                                onclick="openManagementWhatsApp('hasan')">
+                            <img class="logo-whatsapp"
+                                 src="assets/images/logo/sosmed/whatsapp (mini res).png"
+                                 alt="logo-whatsapp" />
+                            WhatsApp
+                        </button>
+                    </div>
+
+                    <div class="management-item">
+                        <img class="anggieta-kusnita"
+                             src="assets/images/photos/petinggi management/Anggieta Kusnita/image 5.png"
+                             alt="anggieta-kusnita" />
+                        <button class="whatsapp-box management-wa-btn" 
+                                data-contact="anggieta"
+                                onclick="openManagementWhatsApp('anggieta')">
+                            <img class="logo-whatsapp"
+                                 src="assets/images/logo/sosmed/whatsapp (mini res).png"
+                                 alt="logo-whatsapp" />
+                            WhatsApp
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    
+<!-- ============================================================
+    AKASSA VLOG
+    ============================================================ -->
+<div class="akassa-vlog-section" 
+     id="akassaVlog">
+    <div class="akassa-vlog-container">
+        <div class="akassa-vlog-header">
+            <h2 class="akassa-vlog-judul">Akassa Vlog</h2>
+            <p class="akassa-vlog-subjudul">Dokumentasi perjalanan dan momen indah bersama Akassa Wedding Organizer</p>
+        </div>
+
+        <!-- Video Utama -->
+        <div class="akassa-vlog-main">
+            <div class="akassa-vlog-video-wrapper">
+                <iframe 
+                    id="akassaVlogMainVideo"
+                    src="https://www.youtube.com/embed/mw-ymcDBKMU?rel=0" 
+                    frameborder="0" 
+                    allow="accelerometer; 
+                           autoplay; 
+                           clipboard-write; 
+                           encrypted-media; 
+                           gyroscope; 
+                           picture-in-picture; 
+                           web-share"
+                    sandbox="allow-scripts allow-same-origin allow-presentation allow-forms"
+                    allowfullscreen
+                    loading="lazy"
+                    title="Akassa Vlog">
+                </iframe>
+            </div>
+            <div class="akassa-vlog-main-info">
+                <h3 class="akassa-vlog-main-title" 
+                    id="vlogMainTitle">Perkenalan Akassa</h3>
+                <p class="akassa-vlog-main-desc" 
+                   id="vlogMainDesc">Video perkenalan perusahaan Akassa Wedding Organizer</p>
+            </div>
+        </div>
+
+        <!-- Thumbnail Video -->
+        <div class="akassa-vlog-thumbnails" 
+             id="vlogThumbnails">
+            
+            <!-- Thumbnail 1 - Aktif (sesuai video utama) -->
+            <div class="akassa-vlog-thumb active" 
+                 data-video="mw-ymcDBKMU" 
+                 data-title="Perkenalan Akassa" 
+                 data-desc="Video perkenalan perusahaan Akassa Wedding Organizer"
+                 onclick="playAkassaVideo('mw-ymcDBKMU', 'Perkenalan Akassa', 'Video perkenalan perusahaan Akassa Wedding Organizer')">
+                <div class="akassa-vlog-thumb-image">
+                    <img src="https://img.youtube.com/vi/mw-ymcDBKMU/hqdefault.jpg" 
+                         alt="Perkenalan Akassa" 
+                         loading="lazy" />
+                    <div class="akassa-vlog-thumb-play">▶</div>
+                </div>
+                <div class="akassa-vlog-thumb-info">
+                    <span class="akassa-vlog-thumb-title">Ruang Akassa Ep. 01: Berkenalan dengan Akassa Wedding Organizer dan Serba-serbi Persiapan Pernikahan</span>
+                    <span class="akassa-vlog-thumb-duration">2:15</span>
+                </div>
+            </div>
+
+            <!-- Thumbnail 2 -->
+            <div class="akassa-vlog-thumb" 
+                 data-video="MNmwgPjOaEw" 
+                 data-title="Ruang Akassa Ep. 02: Eksistensi Lintas Generasi" 
+                 data-desc="Diskusi menarik tentang eksistensi bisnis lintas generasi"
+                 onclick="playAkassaVideo('MNmwgPjOaEw', 'Ruang Akassa Ep. 02: Eksistensi Lintas Generasi', 'Diskusi menarik tentang eksistensi bisnis lintas generasi')">
+                <div class="akassa-vlog-thumb-image">
+                    <img src="https://img.youtube.com/vi/MNmwgPjOaEw/hqdefault.jpg" 
+                         alt="Ruang Akassa Ep. 02: Eksistensi Lintas Generasi" 
+                         loading="lazy" />
+                    <div class="akassa-vlog-thumb-play">▶</div>
+                </div>
+                <div class="akassa-vlog-thumb-info">
+                    <span class="akassa-vlog-thumb-title">Ruang Akassa Ep. 02: Eksistensi Lintas Generasi</span>
+                    <span class="akassa-vlog-thumb-duration">8:30</span>
+                </div>
+            </div>
+
+            <!-- Thumbnail 3 -->
+            <div class="akassa-vlog-thumb" 
+                 data-video="XA-wcq_V41c" 
+                 data-title="Ruang Akassa Ep. 03: Tradisi Berbusana Tradisional" 
+                 data-desc="Diskusi tentang tradisi berbusana tradisional dalam pernikahan"
+                 onclick="playAkassaVideo('XA-wcq_V41c', 'Ruang Akassa Ep. 03: Tradisi Berbusana Tradisional', 'Diskusi tentang tradisi berbusana tradisional dalam pernikahan')">
+                <div class="akassa-vlog-thumb-image">
+                    <img src="https://img.youtube.com/vi/XA-wcq_V41c/hqdefault.jpg" 
+                         alt="Ruang Akassa Ep. 03: Tradisi Berbusana Tradisional" 
+                         loading="lazy" />
+                    <div class="akassa-vlog-thumb-play">▶</div>
+                </div>
+                <div class="akassa-vlog-thumb-info">
+                    <span class="akassa-vlog-thumb-title">Ruang Akassa Ep. 03: Tradisi Berbusana Tradisional</span>
+                    <span class="akassa-vlog-thumb-duration">55:19</span>
+                </div>
+            </div>
+
+            <!-- Thumbnail 4 -->
+            <div class="akassa-vlog-thumb" 
+                 data-video="h0_wxiD4wEM" 
+                 data-title="Diskusi tentang Sudut Pandang Akassa dalam Dunia Pernikahan" 
+                 data-desc="Diskusi tentang Sudut Pandang Akassa dalam Dunia Pernikahan"
+                 onclick="playAkassaVideo('h0_wxiD4wEM', 'Ruang Akassa Ep. 04: Sudut Pandang Akassa dalam Dunia Pernikahan', 'Diskusi tentang Sudut Pandang Akassa dalam Dunia Pernikahan')">
+                <div class="akassa-vlog-thumb-image">
+                    <img src="https://i.ytimg.com/vi/h0_wxiD4wEM/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBgdl6_YWolhpqG1_wUfbGiIpFn9Q" 
+                         alt="Ruang Akassa Ep. 04: Sudut Pandang Akassa dalam Dunia Pernikahan" 
+                         loading="lazy" />
+                    <div class="akassa-vlog-thumb-play">▶</div>
+                </div>
+                <div class="akassa-vlog-thumb-info">
+                    <span class="akassa-vlog-thumb-title">Ruang Akassa Ep. 04: Sudut Pandang Akassa dalam Dunia Pernikahan</span>
+                    <span class="akassa-vlog-thumb-duration">55:19</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Tombol Lihat Video Lainnya -->
+        <div class="akassa-vlog-view-all">
+            <a href="https://www.youtube.com/@akassawedding" 
+               target="_blank"
+               class="akassa-vlog-btn-view-all">
+                <i class="fab fa-youtube"></i> Lihat Video Lainnya →
+            </a>
+        </div>
+    </div>
+</div>
+
+    <!-- ============================================================
+    3 GAMBAR KECIL
+    ============================================================ -->
+    <div class="kumpulan-gambar-kecil">
+        <div class="kumpulan-gambar-kecil-container">
+
+            <div class="card-item">
+                <div class="card-image">
+                    <img src="assets/images/icons/Kebahagiaan.png"
+                         alt="kebahagiaan" />
+                </div>
+                <div class="card-judul">KEBAHAGIAAN</div>
+                <div class="card-isi">
+                    Kepuasan klien adalah prioritas. Menempatkan kebutuhan dan kebahagiaan pasangan sebagai pusat perhatian, memastikan setiap detail selaras dengan visi mereka.
+                </div>
+            </div>
+
+            <div class="card-item">
+                <div class="card-image">
+                    <img src="assets/images/icons/Kostumisasi.png"
+                         alt="kostumisasi" />
+                </div>
+                <div class="card-judul">KOSTUMISASI</div>
+                <div class="card-isi">
+                    Menawarkan solusi kreatif dan personal, menghindari paket standar untuk memastikan setiap pernikahan benar-benar mencerminkan pasangan
+                </div>
+            </div>
+
+            <div class="card-item">
+                <div class="card-image">
+                    <img src="assets/images/icons/Kolaborasi.png"
+                         alt="kolaborasi" />
+                </div>
+                <div class="card-judul">KOLABORASI</div>
+                <div class="card-isi">
+                    Membangun kemitraan yang kuat dengan pasangan, keluarga, dan vendor untuk menciptakan acara yang lancar dan berkesan.
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ============================================================
+    TENTANG KAMI
+    ============================================================ -->
+    <div class="tentang-kami" id="about">
+        <div class="tentang-kami-container">
+            <div class="tentang-kami-judul">
+                <h2>Tentang Kami</h2>
+            </div>
+            <div class="tentang-kami-isi">
+                Akassa adalah perusahaan penyelenggara pernikahan yang berbasis di Bandung dan merupakan hasil rebranding dari Mazaya Wedding Organizer pada tahun 2020. Akassa hadir dengan tim yang profesional, solid, dan dapat diandalkan. Mulai dari persiapan hingga hari spesial Anda, dan juga menyediakan laporan akhir pasca acara. Kami hadir untuk mengakomodasi setiap detail dengan rapi, dengan kredibilitas dan pengalaman yang dikenal dari Mazaya. Pernikahan Anda mungkin hanya terjadi sekali, mari kita buat lebih dari yang Anda harapkan bersama kami, Akassa Wedding Organizer.
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    BANNER MUTER / CAROUSEL
+    ============================================================ -->
+    <div class="carousel-container">
+        <div class="carousel-track">
+            <div class="banner-muter-gambar">
+                <img src="assets/images/banners/team-1-2 (small) (2).jpg" 
+                     alt="banner 1" />
+            </div>
+            <div class="banner-muter-gambar">
+                <img src="assets/images/banners/team-1-2 (small) (2).jpg" 
+                     alt="banner 2" />
+            </div>
+            <div class="banner-muter-gambar">
+                <img src="assets/images/banners/team-1-2 (small) (2).jpg" 
+                     alt="banner 3" />
+            </div>
+            <div class="banner-muter-gambar">
+                <img src="assets/images/banners/team-1-2 (small) (2).jpg" 
+                     alt="banner 4" />
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    PELAYANAN KAMI
+    ============================================================ -->
+    <div class="pelayanan-kami" 
+         id="services">
+        <div class="pelayanan-kami-container">
+            <div class="pelayanan-kami-judul">
+                <h2>Pelayanan Kami</h2>
+            </div>
+            <div class="dua-kotak-wrapper">
+
+                <!-- Kotak 1 -->
+                <div class="dua-kotak1">
+                    <div class="dua-kotak1-container">
+                        <div class="dua-kotak1-judul">Pelayanan Perencanaan Pernikahan</div>
+                        <div class="dua-kotak1-isi">
+                            Kami hadir untuk membantu anda dalam seluruh proses perencanaan untuk mengeksekusi segala detail untuk segala kategori pernikahan dari awal hingga hari pernikahan anda. Tidak perlu lagi khawatir kami mampu untuk memberikan pelayanan pernikahan anda berpatok sesuai budget dan kebutuhan
+                        </div>
+                        <div class="dua-kotak1-lihat-lebih">
+                            <button class="lihat-lebih-btn"
+                                    onclick="toggleDetail('detail1')">Lihat Selengkapnya ▼
+                            </button>
+                            <div class="dua-kotak1-lihat-lebih-deskripsi" 
+                                 id="detail1" 
+                                 style="display: none;">
+                                <ul>
+                                    <li>Konsultasi seputar pernikahan</li>
+                                    <li>Membuat moodboard dan reverensi sejenis</li>
+                                    <li>Mengatur alur acara, konsep, dan buku panduan pernikahan</li>
+                                    <li>Menyusun anggaran acara, dan alur waktu acara</li>
+                                    <li>pendampingan klien untuk berkunjung, berdiskusi, atau penegcekan kualitas dengan vendor</li>
+                                    <li>Penyertaan foto Pre-Wedding (8 jam dalam area kota Bandung)</li>
+                                    <li>Menyelenggara pertemuan rapat keluarga akhir (1x)</li>
+                                    <li>Menyelenggara pertemuan rapat teknis vendor (1x)</li>
+                                    <li>Pembacaan doa dan seremonial tradisi sebelum pernikahan (1 acara, 4 jam)</li>
+                                    <li>Hari-H pelayanan (akad/upacara pernikahan &amp; resepsi, 8 jam)</li>
+                                    <li>Atribut untuk tim penyelenggara seperti <i>handy talky</i>, seragam, &amp; perlengkapan lain sesuai kebutuhan</li>
+                                    <li>Laporan pasca acara</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kotak 2 -->
+                <div class="dua-kotak2">
+                    <div class="dua-kotak2-container">
+                        <div class="dua-kotak2-judul">Pelayanan Penyelenggara Pernikahan</div>
+                        <div class="dua-kotak2-isi">
+                            Dengan profesional, kompak, dan tim yang menyenangkan, kami akan hadir dan mengatur semua detil-detil menjelang dan pada hari pernikahan anda. Kami akan memantu anda untuk membuat hari pernikahan menjadi menyenangkan dan tanpa ada rasa stres
+                        </div>
+                        <div class="dua-kotak2-lihat-lebih">
+                            <button class="lihat-lebih-btn"
+                                    onclick="toggleDetail('detail2')">Lihat Selengkapnya ▼
+                            </button>
+                            <div class="dua-kotak2-lihat-lebih-deskripsi"
+                                 id="detail2"
+                                 style="display: none;">
+                                <ul>
+                                    <li>Layanan penjadwalan janji temu dengan vendor</li>
+                                    <li>Rekap proses pernikahan dari H-60</li>
+                                    <li>Mengatur jadwal, dan buku tamu</li>
+                                    <li>Mengatur final rapat keluarga (1x)</li>
+                                    <li>Mengatur rapat teknis vendor (1x)</li>
+                                    <li>Hari-H pelayanan (akad/upacara pernikahan &amp; resepsi, 8 jam)</li>
+                                    <li>Atribut untuk tim penyelenggara seperti <i>handy talky</i>, seragam, &amp; perlengkapan lain sesuai kebutuhan</li>
+                                    <li>Laporan pasca acara</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    PROSES PRA, SEDANG, PELAPORAN SETELAH EVENT
+    ============================================================ -->
+    <div class="proses-pra-sedang-pelaporan-setelah-event">
+        <div class="proses-pra-sedang-pelaporan-setelah-event-container">
+            <div class="pelayanan-kami-judul">
+                <h2>Proses pra, Sedang, Pelaporan setelah event</h2>
+            </div>
+            <div class="proses-pra-sedang-pelaporan-setelah-event-wrapper">
+                <img class="proses-pra-sedang-pelaporan-setelah-event-gambar"
+                     src="assets/images/backgrounds/The-Process-Landscape.jpg"
+                     alt="proses-pra-sedang-pelaporan-setelah-event" />
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    A(S)KASSA - PERTANYAAN YANG SERING DITANYAKAN
+    ============================================================ -->
+    <div class="askassa">
+        <div class="askassa-container">
+            <img class="askassa-bg"
+                 src="assets/images/backgrounds/IMG_5113 1.png"
+                 alt="background-askassa" />
+            <div class="askassa-content">
+                <div class="askassa-bag-kiri">
+                    <img class="askassa-foto"
+                         src="assets/images/photos/ADT_8150 1.png"
+                         alt="foto-askassa" />
+                </div>
+                <div class="askassa-bag-kanan">
+                    <h2 class="askassa-judul">A(S)KASSA</h2>
+                    <p class="askassa-subjudul">Pertanyaan yang Sering Ditanyakan</p>
+                    <ul class="askassa-list">
+
+                        <li class="askassa-item"
+                            onclick="toggleJawaban(this)">
+                            <span class="askassa-pertanyaan">Layanan apa saja yang ditawarkan oleh Akassa Wedding Organizer?</span>
+                            <div class="askassa-jawaban">
+                                Akassa menawarkan layanan lengkap mulai dari perencanaan pernikahan, penyelenggaraan hari-H, koordinasi vendor, hingga dekorasi dan dokumentasi. Kami juga menyediakan konsultasi pra-nikah dan laporan pasca acara.
+                            </div>
+                        </li>
+
+                        <li class="askassa-item"
+                            onclick="toggleJawaban(this)">
+                            <span class="askassa-pertanyaan">Apakah Akassa menawarkan paket pernikahan?</span>
+                            <div class="askassa-jawaban">
+                                Ya, Akassa menyediakan berbagai paket pernikahan yang dapat disesuaikan dengan kebutuhan dan anggaran Anda. Mulai dari paket dasar hingga paket premium dengan layanan lengkap.
+                            </div>
+                        </li>
+
+                        <li class="askassa-item"
+                            onclick="toggleJawaban(this)">
+                            <span class="askassa-pertanyaan">Bagaimana proses kustomisasi bekerja?</span>
+                            <div class="askassa-jawaban">
+                                Kami akan mengadakan konsultasi awal untuk memahami visi dan keinginan Anda. Tim kami akan membuat moodboard dan konsep yang dipersonalisasi, lalu bekerja sama dengan Anda untuk menyempurnakan setiap detail sesuai selera.
+                            </div>
+                        </li>
+
+                        <li class="askassa-item"
+                            onclick="toggleJawaban(this)">
+                            <span class="askassa-pertanyaan">Apa perbedaan antara Perencana Pernikahan dan Penyelenggara Pernikahan?</span>
+                            <div class="askassa-jawaban">
+                                Perencana Pernikahan bertanggung jawab untuk merancang konsep, mencari vendor, dan mengatur seluruh persiapan dari awal. Penyelenggara Pernikahan fokus pada eksekusi di hari-H, memastikan semua berjalan lancar sesuai rencana.
+                            </div>
+                        </li>
+
+                        <li class="askassa-item"
+                            onclick="toggleJawaban(this)">
+                            <span class="askassa-pertanyaan">Seberapa jauh sebelumnya saya harus memesan Akassa untuk pernikahan saya?</span>
+                            <div class="askassa-jawaban">
+                                Kami merekomendasikan pemesanan minimal 6-12 bulan sebelum tanggal pernikahan untuk memastikan ketersediaan tim dan vendor terbaik. Namun, kami juga dapat menangani pemesanan dengan waktu yang lebih singkat tergantung ketersediaan.
+                            </div>
+                        </li>
+
+                        <li class="askassa-item"
+                            onclick="toggleJawaban(this)">
+                            <span class="askassa-pertanyaan">Apakah Akassa menangani pernikahan diluar kota?</span>
+                            <div class="askassa-jawaban">
+                                Ya, Akassa siap menangani pernikahan di luar kota Bandung dengan biaya transportasi dan akomodasi tambahan sesuai kesepakatan. Tim kami berpengalaman dalam menangani acara di berbagai lokasi.
+                            </div>
+                        </li>
+
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    TESTIMONI CLIENT
+    ============================================================ -->
+    <div class="testimoni-client">
+        <div class="testimoni-client-container">
+            <h2 class="testimoni-client-judul">Testimoni Client</h2>
+            <p class="testimoni-client-subjudul">Apa kata mereka tentang kami</p>
+            <div class="testimoni-client-carousel">
+                <div class="testimoni-client-carousel-wrapper">
+                    <div class="testimoni-client-carousel-track">
+
+                        <!-- Testimoni 1 -->
+                        <div class="testimoni-item active"
+                             data-index="0">
+                            <div class="testimoni-card">
+                                <div class="testimoni-header">
+                                    <img class="testimoni-foto"
+                                         src="assets/images/photos/aditya.jpg"
+                                         alt="Adit &amp; Dea" />
+                                    <div class="testimoni-header-text">
+                                        <h4 class="testimoni-nama">Adit &amp; Dea</h4>
+                                        <p class="testimoni-tanggal">7 Oktober 2024</p>
+                                    </div>
+                                </div>
+                                <div class="testimoni-body">
+                                    <div class="testimoni-quote">“</div>
+                                    <p class="testimoni-teks">
+                                        Ga nyangka ketemu team Akassa dari awal sampe hari H, rasanya kaya ketemu keluarga lama. Ternyata sealami itu bisa nge-blend sama kami dan keluarga besar hehehe thankyouuu Akassa, more than enough ❤️
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Testimoni 2 -->
+                        <div class="testimoni-item"
+                             data-index="1">
+                            <div class="testimoni-card">
+                                <div class="testimoni-header">
+                                    <img class="testimoni-foto"
+                                         src="assets/images/photos/berlin.jpg"
+                                         alt="Berlin &amp; Sarah" />
+                                    <div class="testimoni-header-text">
+                                        <h4 class="testimoni-nama">Berli &amp; Sarah</h4>
+                                        <p class="testimoni-tanggal">24 Agustus 2024</p>
+                                    </div>
+                                </div>
+                                <div class="testimoni-body">
+                                    <div class="testimoni-quote">“</div>
+                                    <p class="testimoni-teks">
+                                        Kesannya sangat-sangat membantu, baik bangeett responnya sopan ga pernah marah atau cuek, pesannya dipertahankan karena klien kan pasti beda-beda sifatnya, pokoknya harus tetap sabar dan sopan.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Testimoni 3 -->
+                        <div class="testimoni-item"
+                             data-index="2">
+                            <div class="testimoni-card">
+                                <div class="testimoni-header">
+                                    <img class="testimoni-foto"
+                                         src="assets/images/photos/natasya.jpg"
+                                         alt="Natasya &amp; Rian" />
+                                    <div class="testimoni-header-text">
+                                        <h4 class="testimoni-nama">Natasya &amp; Edwin</h4>
+                                        <p class="testimoni-tanggal">6 Januari 2024</p>
+                                    </div>
+                                </div>
+                                <div class="testimoni-body">
+                                    <div class="testimoni-quote">“</div>
+                                    <p class="testimoni-teks">
+                                        Sangat mengapresiasi kinerja tim Akassa, mulai dari hari pertama ketemu hingga hari-H. Kesan pertama saya, well organized! It gives me sense of security and safety. Ini buat saya penting banget diawal. Selanjutnya selama persiapan tim Akassa sangat ramah, attentive dan responsif dalam menanggapi keinginan-keinginan saya dan keluarga. Saat hari H juga sangat puas dengan kinerja tim Akassa. Alhamdulillah di hari H sangat tenang ga mikirin acara, karena tau semua dihandle dengan profesional. Pas awal milih WO, yang jd poin utama saya adalah ini, pengen WO yg well organized &amp; profesional, jadi pas hari H bisa tenang ga mikirin apa-apa lagi. Alhamdulillah berjodoh sama Akassa. Terakhir, laporan-laporan juga dikerjakan dengan sangat rapih dan baik. Di akhir kami juga baru tau Akassa memberikan sumbangan ke panti asuhan sebelum acara pernikahan pokonya sangat berterima kasih sama tim Akassa. Sukses selalu ya Akassa ❤
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Testimoni 4 -->
+                        <div class="testimoni-item"
+                             data-index="3">
+                            <div class="testimoni-card">
+                                <div class="testimoni-header">
+                                    <img class="testimoni-foto"
+                                         src="assets/images/photos/qonita.jpg"
+                                         alt="Qonita &amp; Fajar" />
+                                    <div class="testimoni-header-text">
+                                        <h4 class="testimoni-nama">Qonita &amp; Fajar</h4>
+                                        <p class="testimoni-tanggal">2 September 2024</p>
+                                    </div>
+                                </div>
+                                <div class="testimoni-body">
+                                    <div class="testimoni-quote">“</div>
+                                    <p class="testimoni-teks">
+                                        Terima kasih banyak untuk Akassa telah menjadi WO partner acara kita dengan baik! Semoga sukses selalu dan menjadi WO everlasting yang memorable! ♥️.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <button class="testimoni-btn testimoni-btn-prev"
+                        onclick="prevTestimoni()">‹</button>
+                <button class="testimoni-btn testimoni-btn-next"
+                        onclick="nextTestimoni()">›</button>
+                <div class="testimoni-indicators"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    GALERI VENUE - LIST VENUE (GABUNGAN INDOOR & OUTDOOR)
+    ============================================================ -->
+    <div class="galeri-venue-judul">Galeri Venue</div>
+    
+    <!-- ===== VENUE LIST ===== -->
+    <div class="venue-list-section">
+        <div class="venue-list-header">
+            <h2 class="venue-list-title">Pilihan Venue Terbaik</h2>
+            <p class="venue-list-subtitle">Temukan venue pernikahan impian Anda</p>
+        </div>
+        <div class="venue-list-grid" 
+             id="venueList">
+            <!-- Venues akan diisi oleh JavaScript -->
+             
+        </div>
+        
+        <!-- Tombol Lihat Semua Venue -->
+        <div class="venue-view-all">
+            <a href="Galleri venue.html" 
+               class="btn-view-all-venue">
+                <i class="fas fa-grid"></i> Tampilkan Semua Venue →
+            </a>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    LIGHTBOX / MODAL CAROUSEL
+    ============================================================ -->
+    <div class="venue-lightbox" 
+         id="venueLightbox">
+        <div class="venue-lightbox-overlay" 
+             onclick="closeVenueLightbox()"></div>
+        <div class="venue-lightbox-content">
+            <button class="venue-lightbox-close" 
+                    onclick="closeVenueLightbox()">✕</button>
+            
+            <div class="venue-lightbox-carousel-container">
+                <div class="venue-lightbox-carousel-track" 
+                     id="lightboxTrack">
+                    <!-- Slide akan diisi oleh JavaScript -->
+                </div>
+                <button class="venue-lightbox-btn prev" 
+                        onclick="moveLightboxSlide(-1)">‹</button>
+                <button class="venue-lightbox-btn next" 
+                        onclick="moveLightboxSlide(1)">›</button>
+            </div>
+            
+            <div class="venue-lightbox-thumbnails" 
+                 id="lightboxThumbnails">
+                <!-- Thumbnail akan diisi oleh JavaScript -->
+            </div>
+            
+            <div class="venue-lightbox-info" 
+                 id="lightboxInfo">
+                <h3 class="lightbox-title">Nama Venue</h3>
+                <p class="lightbox-desc">Deskripsi venue</p>
+            </div>
+            
+            <div class="venue-lightbox-dots" id="lightboxDots"></div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    BLOG
+    ============================================================ -->
+    <div class="blog-section" 
+         id="blog">
+        <div class="blog-container">
+            <div class="blog-header">
+                <h2 class="blog-judul">Wedding Ideas</h2>
+                <p class="blog-subjudul">Inspirasi dan tips pernikahan dari Akassa Wedding Organizer</p>
+            </div>
+
+            <div class="blog-grid">
+                <!-- Blog Post 1 -->
+                <div class="blog-card">
+                    <div class="blog-card-image">
+                        <a href="Blog-1. Tren Pernikahan 2026.HTML">
+                            <img src="assets/images/thumbnails/2026 wedding thumbnail.jpg" 
+                                 alt="Apa Sih Arti Kue Pengantin dalam Sebuah Pernikahan?" />
+                            <span class="blog-category">Tren</span>
+                        </a>
+                    </div>
+                    <div class="blog-card-content">
+                        <h3 class="blog-card-title">
+                            <a href="Blog-1. Tren Pernikahan 2026.HTML">Tren Pernikahan 2026</a>
+                        </h3>
+                        <div class="blog-card-meta">
+                            <span class="blog-date">19 Juli, 2026</span>
+                            <span class="blog-author">by Johan P</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blog Post 2 -->
+                <div class="blog-card">
+                    <div class="blog-card-image">
+                        <a href="Blog-2. Kue Pernikahan 2026.HTML">
+                            <img src="assets/images/thumbnails/9eed4bae-e0b7-4574-a7b4-649d1ee8d93f.png" 
+                                 alt="Aesthetic dan Meaningful, Ini Dia Tren Mas Kawin Zaman Now" />
+                            <span class="blog-category">Wedding Preparation</span>
+                        </a>
+                    </div>
+                    <div class="blog-card-content">
+                        <h3 class="blog-card-title">
+                            <a href="Blog-2. Kue Pernikahan 2026.HTML">Kue Pernikahan 2026</a>
+                        </h3>
+                        <div class="blog-card-meta">
+                            <span class="blog-date">19 Juli 2026</span>
+                            <span class="blog-author">by Johan P</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blog Post 3 -->
+                <div class="blog-card">
+                    <div class="blog-card-image">
+                        <a href="Blog-3. Desert Table Tradisional Premium.html">
+                            <img src="https://i.pinimg.com/736x/7c/46/c8/7c46c805c2f66101829dc4693ddae623.jpg" 
+                                 alt="Masjid Favorit Sekitaran Jabodetabek Buat Melangsungkan Akad Nikah" />
+                            <span class="blog-category">Wedding Preparation</span>
+                        </a>
+                    </div>
+                    <div class="blog-card-content">
+                        <h3 class="blog-card-title">
+                            <a href="Blog-3. Desert Table Tradisional Premium.html">Desert Table Tradisional Premium</a>
+                        </h3>
+                        <div class="blog-card-meta">
+                            <span class="blog-date">21 Juli 2026</span>
+                            <span class="blog-author">by Johan P</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blog Post 4 -->
+                <div class="blog-card">
+                    <div class="blog-card-image">
+                        <a href="Blog-4. Photobooth Wedding.HTML">
+                            <img src="assets/images/photos/23016-photo-booth-beauty-vibes-artistry-leah-goetzel-photography.jpeg" 
+                                 alt="deskripsi gambar" />
+                            <span class="blog-category">Wedding Preparation</span>
+                        </a>
+                    </div>
+                    <div class="blog-card-content">
+                        <h3 class="blog-card-title">
+                            <a href="Blog-4. Photobooth Wedding.HTML">Photobooth Wedding</a>
+                        </h3>
+                        <div class="blog-card-meta">
+                            <span class="blog-date">21 Juli 2026</span>
+                            <span class="blog-author">by Johan P</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tombol Lihat Semua -->
+            <div class="blog-view-all">
+                <a href="List Blog.HTML" 
+                   class="btn-view-all">Lihat Semua Artikel →</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    FOOTER
+    ============================================================ -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-content">
+
+                <!-- Kolom Kiri: Quotes dan Logo -->
+                <div class="footer-left">
+                    <div class="footer-quotes">
+                        <p>
+                            "Pernikahan Anda mungkin hanya terjadi sekali,<br />
+                            mari jadikan momen tersebut melebihi ekspektasi<br />
+                            bersama kami, Akassa Wedding Organizer."
+                        </p>
+                    </div>
+                    <div class="footer-logo">
+                        <a href="Akassa (Landing Page).HTML">
+                            <img src="assets/images/logo/logoakassa-white.png"
+                                 alt="Akassa Logo" />
+                        </a>
+                    </div>
+                    <div class="footer-sosmed">
+                        <a href="https://www.facebook.com/akassaweddingorganizer"
+                           class="sosmed-link facebook"
+                           title="Tengok Kami Lewat Facebook"
+                           target="_blank"
+                           onmouseover="hoverSocial(this, 'assets/images/logo/sosmed/facebook.png')"
+                           onmouseout="unhoverSocial(this, 'assets/images/logo/sosmed/Facebook bw.png')">
+                            <img src="assets/images/logo/sosmed/Facebook bw.png"
+                                 alt="Facebook" />
+                        </a>
+                        <a href="https://www.instagram.com/akassawedding"
+                           class="sosmed-link instagram"
+                           title="Ikuti Kami Lewat Instagram"
+                           target="_blank"
+                           onmouseover="hoverSocial(this, 'assets/images/logo/sosmed/instagram.png')"
+                           onmouseout="unhoverSocial(this, 'assets/images/logo/sosmed/instagram bw.png')">
+                            <img src="assets/images/logo/sosmed/instagram bw.png"
+                                 alt="Instagram" />
+                        </a>
+                        <a href="https://www.tiktok.com/@akassawedding"
+                           class="sosmed-link tiktok"
+                           title="Temukan Kami Lewat Tik-Tok"
+                           target="_blank"
+                           onmouseover="hoverSocial(this, 'assets/images/logo/sosmed/tik-tok.png')"
+                           onmouseout="unhoverSocial(this, 'assets/images/logo/sosmed/tik-tok black.png')">
+                            <img src="assets/images/logo/sosmed/tik-tok black.png"
+                                 alt="TikTok" />
+                        </a>
+                        <a href="https://www.youtube.com/channel/UCvWHmKN8vLDVDwCo4a2Aalg"
+                           class="sosmed-link youtube"
+                           title="Subscribe Youtube Kami"
+                           target="_blank"
+                           onmouseover="hoverSocial(this, 'assets/images/logo/sosmed/youtube.png')"
+                           onmouseout="unhoverSocial(this, 'assets/images/logo/sosmed/youtube bw.png')">
+                            <img src="assets/images/logo/sosmed/youtube bw.png"
+                                 alt="YouTube" />
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Kolom Tengah: Alamat -->
+                <div class="footer-middle">
+                    <h4 class="footer-title">Alamat</h4>
+                    <div class="footer-address">
+                        <p>Jl. Cigadung Selatan VII no. 17 Bandung</p>
+                    </div>
+                    <div class="footer-map">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3961.058064254287!2d107.6245602768187!3d-6.883648267360984!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68e76a49c193cb%3A0xb230d952dce442cf!2sAkassa%20Wedding%20Organizer!5e0!3m2!1sen!2sid!4v1738329735223!5m2!1sen!2sid"
+                            width="100%"
+                            height="200"
+                            style="border:0;"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Quick Links -->
+                <div class="footer-right">
+                    <h4 class="footer-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#about"
+                               onclick="smoothScrollTo('about');
+                                        return false;">Tentang Kami</a></li>
+                        <li><a href="#services"
+                               onclick="smoothScrollTo('services');
+                                        return false;">Pelayanan Kami</a></li>
+                        <li><a href="List Blog.HTML">Blog</a></li>
+                        <li><a href="#">Menjadi Partner</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Footer Bawah -->
+            <div class="footer-bottom">
+                <div class="footer-watermark">
+                    <p>design website ini hanya ditujukan hanya untuk belajar desain dan iseng iseng saja (IG: @ccodestyle)</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" 
+          content="width=device-width, initial-scale=1" />
+    <meta charset="utf-8" />
+
+    <!-- CSS -->
+    <link href="css/List Blog.css" 
+          rel="stylesheet" />
+    <link rel="stylesheet" 
+          href="css/nav bar.css" />
+    <link rel="stylesheet" 
+          href="css/footer.css" />
+
+    <!-- JAVASCRIPT -->
+    <script src="javascript/Navbar.js"></script>           <!-- Base Navbar -->
+    <script src="javascript/Navbar (List Blog).js"></script>  <!-- Khusus List Blog -->
+    <script src="javascript/footer.js"></script>
+</head>
+<body>
+
+    <!-- ============================================================
+    NAVBAR
+    ============================================================ -->
+    <header>
+        <nav class="navbar">
+            <!-- NAVBAR UTAMA (TIDAK BERUBAH) -->
+            <a href="Akassa (Landing Page).HTML" 
+               class="navbar-logo-link">
+                <img class="navbar-logo"
+                     src="assets/images/logo/Logo Akassa.PNG"
+                     alt="akassa-logo" />
+            </a>
+            <a href="Akassa (Landing Page).HTML#home"
+               onclick="navigateAndScrollTo('Akassa (Landing Page).HTML', 'home'); 
+                        return false;">Beranda</a>
+            <a href="Akassa (Landing Page).HTML#services"
+               onclick="navigateAndScrollTo('Akassa (Landing Page).HTML', 'services'); 
+                        return false;">Pelayanan kami</a>
+            <a href="Akassa (Landing Page).HTML#about"
+               onclick="navigateAndScrollTo('Akassa (Landing Page).HTML', 'about'); 
+                        return false;">Tentang kami</a>
+            <div class="expant-arrow">
+                <div class="collapsed-arrow">
+                    <div class="collapsed-arrow"></div>
+                </div>
+            </div>
+
+            <!-- BREADCRUMBS - BARIS BAWAH NAVBAR -->
+            <div class="navbar-breadcrumbs">
+                <div class="breadcrumbs">
+                    <a href="Akassa (Landing Page).HTML">Beranda</a>
+                    <span class="breadcrumb-separator">›</span>
+                    <a href="List Blog.HTML">Blog</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ============================================================
+    KONTEN LIST BLOG - GRID 3 KOLOM
+    ============================================================ -->
+    <div class="container content blog-list-page">
+        <h1 class="blog-list-title">Blog</h1>
+        
+        <div class="blog-list-grid">
+            
+            <!-- =========================================================
+            BLOG CARD 1
+            ========================================================= -->
+            <a href="Blog-1. Tren Pernikahan 2026.HTML"
+               class="blog-list-card">
+                <div class="blog-list-thumb">
+                    <img src="assets/images/thumbnails/2026 wedding thumbnail.jpg"
+                         alt="Blog 1" />
+                </div>
+                <h3 class="blog-list-card-title">Tren Pernikahan 2026</h3>
+                <p class="blog-list-card-excerpt">by Johan P | 19 Juli, 2026</p>
+            </a>
+
+            <!-- =========================================================
+            BLOG CARD 2
+            ========================================================= -->
+            <a href="Blog-2. Kue Pernikahan 2026.HTML"
+               class="blog-list-card">
+                <div class="blog-list-thumb">
+                    <img src="assets/images/thumbnails/9eed4bae-e0b7-4574-a7b4-649d1ee8d93f.png"
+                         alt="Blog 2" />
+                </div>
+                <h3 class="blog-list-card-title">Kue Pernikahan 2026</h3>
+                <p class="blog-list-card-excerpt">by Johan P | 19 Juli, 2029</p>
+            </a>
+
+            <!-- =========================================================
+            BLOG CARD 3
+            ========================================================= -->
+            <a href="Blog-3. Desert Table Tradisional Premium.HTML"
+               class="blog-list-card">
+                <div class="blog-list-thumb">
+                    <img src="https://i.pinimg.com/736x/7c/46/c8/7c46c805c2f66101829dc4693ddae623.jpg"
+                         alt="Blog 3" />
+                </div>
+                <h3 class="blog-list-card-title">Desert Table Tradisional Premium</h3>
+                <p class="blog-list-card-excerpt">by JohanP | 21 Juli, 2026</p>
+            </a>
+
+            <!-- =========================================================
+            BLOG CARD 4 - BARIS KE-2
+            ========================================================= -->
+            <a href="Blog-4. Photobooth Wedding.html"
+               class="blog-list-card">
+                <div class="blog-list-thumb">
+                    <img src="assets/images/photos/23016-photo-booth-beauty-vibes-artistry-leah-goetzel-photography.jpeg"
+                         alt="Blog 4" />
+                </div>
+                <h3 class="blog-list-card-title">Photobooth Wedding</h3>
+                <p class="blog-list-card-excerpt">by Johan P | 21 Juli, 2026</p>
+            </a>
+
+            <!-- =========================================================
+            BLOG CARD 5
+            ========================================================= -->
+            <a href=""
+               class="blog-list-card">
+                <div class="blog-list-thumb">
+                    <img src=""
+                         alt="Blog 5" />
+                </div>
+                <h3 class="blog-list-card-title">Kosong</h3>
+                <p class="blog-list-card-excerpt">by ? | ? ?, ?</p>
+            </a>
+
+            <!-- =========================================================
+            BLOG CARD 6
+            ========================================================= -->
+            <a href=""
+               class="blog-list-card">
+                <div class="blog-list-thumb">
+                    <img src=""
+                         alt="Blog 6" />
+                </div>
+                <h3 class="blog-list-card-title">Kosong</h3>
+                <p class="blog-list-card-excerpt">by ? | ? ?, ?</p>
+            </a>
+
+            <!-- =========================================================
+            BLOG CARD 7 - BARIS KE-3
+            ========================================================= -->
+            <a href=""
+               class="blog-list-card">
+                <div class="blog-list-thumb">
+                    <img src=""
+                         alt="Blog 7" />
+                </div>
+                <h3 class="blog-list-card-title">Kosong</h3>
+                <p class="blog-list-card-excerpt">by ? | ? ?, ?</p>
+            </a>
+
+            <!-- =========================================================
+            BLOG CARD 8
+            ========================================================= -->
+            <a href=""
+               class="blog-list-card">
+                <div class="blog-list-thumb">
+                    <img src=""
+                         alt="Blog 8" />
+                </div>
+                <h3 class="blog-list-card-title">Kosong</h3>
+                <p class="blog-list-card-excerpt">by ? | ? ?, ?</p>
+            </a>
+
+            <!-- =========================================================
+            BLOG CARD 9 (Sample Blog)
+            ========================================================= -->
+            <a href="Blog-X. Contoh template blog.HTML"
+               class="blog-list-card">
+                <div class="blog-list-thumb">
+                    <img src="assets/images/thumbnails/thumbnail wo web design dah jadi nich.jpg"
+                         alt="Blog 9" />
+                </div>
+                <h3 class="blog-list-card-title">Contoh Template Blog</h3>
+                <p class="blog-list-card-excerpt">by Johan P | 19 Juli, 2026</p>
+            </a>
+
+            <!-- =========================================================
+            BLOG CARD 9 (Sample Blog)
+            ========================================================= -->
+            <a href="Blog-X. Contoh template blog 2.0.html"
+               class="blog-list-card">
+                <div class="blog-list-thumb">
+                    <img src="assets/images/thumbnails/thumbnail wo web design dah jadi nich.jpg"
+                         alt="Blog 10" />
+                </div>
+                <h3 class="blog-list-card-title">Contoh Template Blog 2.0</h3>
+                <p class="blog-list-card-excerpt">by Johan P | 20 Juli, 2026</p>
+            </a>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    FOOTER
+    ============================================================ -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-content">
+
+                <!-- Kolom Kiri: Quotes dan Logo -->
+                <div class="footer-left">
+                    <div class="footer-quotes">
+                        <p>
+                            "Pernikahan Anda mungkin hanya terjadi sekali,<br />
+                            mari jadikan momen tersebut melebihi ekspektasi<br />
+                            bersama kami, Akassa Wedding Organizer."
+                        </p>
+                    </div>
+                    <div class="footer-logo">
+                        <a href="Akassa (Landing Page).HTML">
+                            <img src="assets/images/logo/logoakassa-white.png"
+                                 alt="Akassa Logo" />
+                        </a>
+                    </div>
+                    <div class="footer-sosmed">
+                        <a href="https://www.facebook.com/akassaweddingorganizer"
+                           class="sosmed-link facebook"
+                           title="Tengok Kami Lewat Facebook"
+                           target="_blank"
+                           onmouseover="hoverSocial(this, 'assets/images/logo/sosmed/facebook.png')"
+                           onmouseout="unhoverSocial(this, 'assets/images/logo/sosmed/Facebook bw.png')">
+                            <img src="assets/images/logo/sosmed/Facebook bw.png"
+                                 alt="Facebook" />
+                        </a>
+                        <a href="https://www.instagram.com/akassawedding"
+                           class="sosmed-link instagram"
+                           title="Ikuti Kami Lewat Instagram"
+                           target="_blank"
+                           onmouseover="hoverSocial(this, 'assets/images/logo/sosmed/instagram.png')"
+                           onmouseout="unhoverSocial(this, 'assets/images/logo/sosmed/instagram bw.png')">
+                            <img src="assets/images/logo/sosmed/instagram bw.png"
+                                 alt="Instagram" />
+                        </a>
+                        <a href="https://www.tiktok.com/@akassawedding"
+                           class="sosmed-link tiktok"
+                           title="Temukan Kami Lewat Tik-Tok"
+                           target="_blank"
+                           onmouseover="hoverSocial(this, 'assets/images/logo/sosmed/tik-tok.png')"
+                           onmouseout="unhoverSocial(this, 'assets/images/logo/sosmed/tik-tok black.png')">
+                            <img src="assets/images/logo/sosmed/tik-tok black.png"
+                                 alt="TikTok" />
+                        </a>
+                        <a href="https://www.youtube.com/channel/UCvWHmKN8vLDVDwCo4a2Aalg"
+                           class="sosmed-link youtube"
+                           title="Subscribe Youtube Kami"
+                           target="_blank"
+                           onmouseover="hoverSocial(this, 'assets/images/logo/sosmed/youtube.png')"
+                           onmouseout="unhoverSocial(this, 'assets/images/logo/sosmed/youtube bw.png')">
+                            <img src="assets/images/logo/sosmed/youtube bw.png"
+                                 alt="YouTube" />
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Kolom Tengah: Alamat -->
+                <div class="footer-middle">
+                    <h4 class="footer-title">Alamat</h4>
+                    <div class="footer-address">
+                        <p>Jl. Cigadung Selatan VII no. 17 Bandung</p>
+                    </div>
+                    <div class="footer-map">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3961.058064254287!2d107.6245602768187!3d-6.883648267360984!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68e76a49c193cb%3A0xb230d952dce442cf!2sAkassa%20Wedding%20Organizer!5e0!3m2!1sen!2sid!4v1738329735223!5m2!1sen!2sid"
+                            width="100%"
+                            height="200"
+                            style="border:0;"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Quick Links -->
+                <div class="footer-right">
+                    <h4 class="footer-title">Quick Links</h4>
+                    <ul class="footer-links">
+                         <li><a href="Akassa (Landing Page).HTML#about"
+                                onclick="navigateAndScrollTo('Akassa (Landing Page).HTML', 'about');
+                                         return false;">Tentang Kami</a></li>
+                        <li><a href="Akassa (Landing Page).HTML#services"
+                               onclick="navigateAndScrollTo('Akassa (Landing Page).HTML', 'services');
+                                        return false;">Pelayanan Kami</a></li>
+                        <li><a href="List Blog.HTML">Blog</a></li>
+                        <li><a href="#">Menjadi Partner</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Footer Bawah -->
+            <div class="footer-bottom">
+                <div class="footer-watermark">
+                    <p>design website ini hanya ditujukan hanya untuk belajar desain dan iseng iseng saja (IG: @ccodestyle)</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

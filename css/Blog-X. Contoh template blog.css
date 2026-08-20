@@ -1,0 +1,457 @@
+/* ============================================================
+   ROOT VARIABLES & RESET
+   ============================================================ */
+
+:root {
+    --primary: #1b6eaf;
+    --bg: white;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    outline: none;
+    border: none;
+    text-decoration: none;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+    background-color: var(--bg);
+    color: black;
+}
+
+/* ============================================================
+   CONTAINER
+   ============================================================ */
+
+.container {
+    width: 100%;
+    max-width: 100%;
+    padding-top: 175px;
+    padding-right: var(--bs-gutter-x, 0.75rem);
+    padding-left: var(--bs-gutter-x, 0.75rem);
+    margin-right: auto;
+    margin-left: auto;
+    position: relative;
+}
+
+.content {
+    min-height: 400px;
+    padding-bottom: 30px;
+}
+
+/* ============================================================
+   BREADCRUMBS - TAMBAHKAN INI
+   ============================================================ */
+
+.breadcrumbs-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 20px 10px 20px;
+    margin-top: 0;
+}
+
+.breadcrumbs {
+    font-size: 0.9rem;
+    color: #888;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.breadcrumbs a {
+    color: #057fe2;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.breadcrumbs a:hover {
+    color: #0b1a33;
+    text-decoration: underline;
+}
+
+.breadcrumb-separator {
+    color: #ccc;
+    font-weight: 300;
+}
+
+.breadcrumb-current {
+    color: #333;
+    font-weight: 600;
+}
+
+/* ============================================================
+   BLOG PAGE - LAYOUT
+   ============================================================ */
+
+.blog-page {
+    display: flex;
+    gap: 40px;
+    max-width: 1200px;
+    margin-top: 0;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 0;
+    padding-top: 117x;
+    padding-right: auto;
+    padding-left: auto;
+    align-items: flex-start;
+}
+
+/* ===== BAGIAN KIRI: KONTEN UTAMA ===== */
+.area-kiri {
+    flex: 2;
+    min-width: 0;
+}
+
+/* ===== BAGIAN KANAN: SIDEBAR ===== */
+.sidebar {
+    flex: 1;
+    min-width: 250px;
+    max-width: 350px;
+}
+
+/* ============================================================
+   BLOG POST (ARTIKEL)
+   ============================================================ */
+
+.blog-post {
+    background: #ffffff;
+    border-radius: 12px;
+    padding-top: 30px;
+    padding-left: 35px;
+    padding-right: 35px;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.06);
+    border: 1px solid #f0f0f0;
+}
+
+.post-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #0b1a33;
+    margin-bottom: 12px;
+    line-height: 1.3;
+    letter-spacing: -0.5px;
+}
+
+.post-meta {
+    font-size: 0.9rem;
+    color: #888;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.post-meta span {
+    margin-right: 8px;
+}
+
+.post-meta .post-author {
+    color: #057fe2;
+    font-weight: 600;
+}
+
+.post-content {
+    color: #333;
+    line-height: 1.9;
+    font-size: 1.05rem;
+}
+
+.post-content p {
+    margin-bottom: 18px;
+}
+
+.post-content h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #0b1a33;
+    margin: 30px 0 12px 0;
+    padding-left: 0;
+    border-left: 4px solid #057fe2;
+    padding-left: 15px;
+}
+
+.post-content h2:first-of-type {
+    margin-top: 5px;
+}
+
+.post-content .post-closing {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 2px solid #f0f0f0;
+    font-weight: 500;
+    color: #0b1a33;
+}
+
+/* ============================================================
+   POST IMAGE - GAMBAR DALAM ARTIKEL
+   ============================================================ */
+
+.post-image {
+    margin: 25px 0 20px 0;
+    text-align: center;
+    display: block;
+}
+
+.post-image img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border: 1px solid #f0f0f0;
+    display: block;
+    object-fit: cover;
+}
+
+.post-image figcaption {
+    font-size: 0.85rem;
+    color: #888;
+    margin-top: 10px;
+    font-style: italic;
+    text-align: center;
+}
+
+/* Gambar dengan alignment kiri (opsional) */
+.post-image.align-left {
+    float: left;
+    margin: 5px 25px 15px 0;
+    max-width: 45%;
+}
+
+.post-image.align-left figcaption {
+    text-align: left;
+}
+
+/* Gambar dengan alignment kanan (opsional) */
+.post-image.align-right {
+    float: right;
+    margin: 5px 0 15px 25px;
+    max-width: 45%;
+}
+
+.post-image.align-right figcaption {
+    text-align: right;
+}
+
+/* ============================================================
+   SIDEBAR WIDGET
+   ============================================================ */
+
+.sidebar-widget {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 22px 25px 25px 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.06);
+    border: 1px solid #f0f0f0;
+}
+
+.sidebar-widget:last-child {
+    margin-bottom: 0;
+}
+
+.widget-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #0b1a33;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #057fe2;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    position: relative;
+}
+
+.widget-title::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 50px;
+    height: 2px;
+    background: #057fe2;
+}
+
+.widget-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.widget-list li {
+    padding: 8px 0;
+    border-bottom: 1px solid #f5f5f5;
+}
+
+.widget-list li:last-child {
+    border-bottom: none;
+}
+
+.widget-list li a {
+    color: #444;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    display: block;
+}
+
+.widget-list li a:hover {
+    color: #057fe2;
+    padding-left: 8px;
+}
+
+.widget-list .no-comments {
+    color: #999;
+    font-style: italic;
+    font-size: 0.9rem;
+    padding: 5px 0;
+}
+
+/* ============================================================
+   RESPONSIVE - BLOG PAGE
+   ============================================================ */
+
+/* Tablet */
+@media (max-width: 992px) {
+    .blog-page {
+        flex-direction: column;
+        gap: 30px;
+        padding-left: 15px;
+        padding-right: 15px;
+        padding-bottom: 40px;
+    }
+
+    .sidebar {
+        flex: 1;
+        min-width: 0;
+        max-width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .sidebar-widget {
+        margin-bottom: 0;
+    }
+
+    .post-title {
+        font-size: 1.8rem;
+    }
+
+    .blog-post {
+        padding: 25px 25px 30px 25px;
+    }
+
+    .post-image {
+        margin: 20px 0 15px 0;
+    }
+    
+    .post-image.align-left,
+    .post-image.align-right {
+        float: none;
+        max-width: 100%;
+        margin: 20px 0 15px 0;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .blog-page {
+        padding-top: 20px;
+        padding-left: 14px;
+        padding-right: 14px;
+        padding-bottom: 20px;
+        gap: 20px;
+    }
+
+    .sidebar {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .sidebar-widget {
+        padding: 18px 18px 20px 18px;
+    }
+
+    .post-title {
+        font-size: 1.5rem;
+    }
+
+    .blog-post {
+        padding-top: 117px;
+        padding-left: 18px;
+        padding-right: 18px;
+        padding-bottom: 25px;
+    }
+
+    .post-content {
+        font-size: 0.95rem;
+        line-height: 1.8;
+    }
+
+    .post-content h2 {
+        font-size: 1.2rem;
+        padding-left: 12px;
+    }
+
+    .post-meta {
+        font-size: 0.8rem;
+        flex-wrap: wrap;
+    }
+
+    .post-meta span {
+        display: inline-block;
+        margin-right: 5px;
+    }
+
+    .widget-title {
+        font-size: 1rem;
+    }
+
+    .widget-list li a {
+        font-size: 0.9rem;
+    }
+
+    .post-image {
+        margin: 15px 0 12px 0;
+    }
+    
+    .post-image img {
+        border-radius: 8px;
+    }
+    
+    .post-image figcaption {
+        font-size: 0.75rem;
+        margin-top: 6px;
+    }
+}
+
+/* Mobile kecil */
+@media (max-width: 400px) {
+    .post-title {
+        font-size: 1.3rem;
+    }
+
+    .blog-post {
+        padding-left: 14px;
+        padding-right: 14px;
+        padding-bottom: 20px;
+    }
+
+    .sidebar-widget {
+        padding: 15px 14px 18px 14px;
+    }
+
+    .post-content {
+        font-size: 0.9rem;
+    }
+
+    .post-content h2 {
+        font-size: 1.1rem;
+    }
+}

@@ -1,0 +1,303 @@
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding-top: 1px;
+    padding-left: 15%;
+    padding-right: 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.06);
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+    min-height: 80px;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+/* ===== BREADCRUMBS DI DALAM NAVBAR ===== */
+.navbar-breadcrumbs {
+    width: 100%;
+    padding-top: 2px;
+    margin-top: -4px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    border-top: 1px solid rgba(0, 0, 0, 0.04);
+    padding-top: 6px;
+    margin-top: 2px;
+    /* PASTIKAN BREADCRUMBS TETAP PUTIH */
+    background: white !important;
+}
+
+/* ===== BREADCRUMBS STYLE ===== */
+.breadcrumbs {
+    font-size: 0.8rem;
+    color: #888;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    padding: 2px 0;
+}
+
+.breadcrumbs a {
+    color: #057fe2;
+    text-decoration: none;
+    transition: color 0.3s ease;
+    font-weight: 500;
+    font-size: 0.8rem;
+    padding: 2px 0;
+    background: none !important;
+}
+
+.breadcrumbs a:hover {
+    color: #0b1a33;
+    text-decoration: underline;
+    background: none !important;
+}
+
+.breadcrumb-separator {
+    color: #ccc;
+    font-weight: 300;
+    font-size: 0.8rem;
+}
+
+.breadcrumb-current {
+    color: #333;
+    font-weight: 600;
+    font-size: 0.8rem;
+}
+
+/* ===== NAVBAR LINKS ===== */
+.navbar a {
+    position: relative;
+    transition: color 0.3s ease;
+    color: #1a1a2e;
+}
+
+.navbar a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #057fe2;
+    transition: width 0.3s ease;
+}
+
+.navbar.shrink a {
+    font-size: 16px;
+    font-weight: 500;
+    color: #60a5fa;
+}
+
+.navbar a:hover::after,
+.navbar a.active::after {
+    width: 100%;
+}
+
+.navbar a:hover,
+.navbar a.active {
+    color: #057fe2;
+}
+
+/* ===== NAVBAR LOGO ===== */
+.navbar-logo-link {
+    display: flex;
+    align-items: center;
+    padding: 0;
+    margin: 0;
+    text-decoration: none;
+}
+
+.navbar-logo-link::after {
+    display: none !important;
+}
+
+.navbar-logo-link:hover {
+    transform: none !important;
+}
+
+.navbar .navbar-logo {
+    width: 90px;
+    height: auto;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    padding-left: 0;
+    padding-right: 0;
+    display: block;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+}
+
+.navbar .navbar-logo:hover {
+    transform: scale(1.05);
+}
+
+/* ===== SHRINK NAVBAR ===== */
+.navbar.shrink {
+    background: linear-gradient(90deg, rgba(65,65,65,0.8), rgba(163, 161, 161, 0.8), rgba(65,65,65,0.8));
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+    min-height: 70px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    border-bottom: 2px solid #057fe2;
+}
+
+/* Logo saat shrink */
+.navbar.shrink .navbar-logo {
+    width: 60px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    filter: brightness(0) invert(1);
+}
+
+/* ===== BREADCRUMBS SAAT SHRINK - TETAP PUTIH! ===== */
+.navbar.shrink .navbar-breadcrumbs {
+    /* PASTIKAN BACKGROUND TETAP TRANSPARAN/TIDAK BERUBAH */
+    background: transparent !important;
+    border-top-color: rgba(255, 255, 255, 0.15);
+}
+
+.navbar.shrink .navbar-breadcrumbs .breadcrumbs {
+    font-size: 0.7rem;
+}
+
+.navbar.shrink .navbar-breadcrumbs .breadcrumbs a {
+    font-size: 0.7rem;
+    color: #93c5fd; /* Warna biru lebih terang agar terlihat di background gelap */
+}
+
+.navbar.shrink .navbar-breadcrumbs .breadcrumbs a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+.navbar.shrink .navbar-breadcrumbs .breadcrumb-separator {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.navbar.shrink .navbar-breadcrumbs .breadcrumb-current {
+    font-size: 0.7rem;
+    color: #ffffff; /* Tetap putih */
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 12px 20px;
+        flex-wrap: wrap;
+        min-height: 70px;
+    }
+    
+    .navbar.shrink {
+        padding: 6px 20px;
+        min-height: 55px;
+    }
+    
+    .navbar.shrink .navbar-logo {
+        height: 32px;
+    }
+    
+    .navbar a {
+        font-size: 0.85rem;
+        padding: 6px 12px;
+    }
+    
+    .navbar-logo {
+        height: 45px;
+    }
+    
+    .expant-arrow {
+        display: flex;
+    }
+
+    .navbar-breadcrumbs {
+        padding-top: 4px;
+        margin-top: 2px;
+    }
+
+    .navbar.shrink .navbar-breadcrumbs {
+        padding-top: 2px;
+    }
+
+    .breadcrumbs {
+        font-size: 0.7rem;
+        gap: 4px;
+    }
+
+    .breadcrumbs a {
+        font-size: 0.7rem;
+    }
+
+    .breadcrumb-separator {
+        font-size: 0.7rem;
+    }
+
+    .breadcrumb-current {
+        font-size: 0.7rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar {
+        padding: 10px 15px;
+        min-height: 60px;
+    }
+    
+    .navbar.shrink {
+        padding: 5px 15px;
+        min-height: 50px;
+    }
+    
+    .navbar.shrink .navbar-logo {
+        height: 28px;
+    }
+    
+    .navbar-logo {
+        height: 38px;
+    }
+    
+    .navbar a {
+        font-size: 0.75rem;
+        padding: 4px 10px;
+    }
+
+    .navbar-breadcrumbs {
+        padding-top: 3px;
+        margin-top: 1px;
+    }
+
+    .navbar.shrink .navbar-breadcrumbs {
+        padding-top: 1px;
+    }
+
+    .breadcrumbs {
+        font-size: 0.6rem;
+        gap: 3px;
+    }
+
+    .breadcrumbs a {
+        font-size: 0.6rem;
+    }
+
+    .breadcrumb-separator {
+        font-size: 0.6rem;
+    }
+
+    .breadcrumb-current {
+        font-size: 0.6rem;
+    }
+}

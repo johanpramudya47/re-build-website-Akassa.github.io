@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" 
+          content="width=device-width, 
+          initial-scale=1.0">
+    <title>Gallery Venue - Akassa</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" 
+          href="css/nav bar.css" />
+    <link rel="stylesheet" 
+          href="css/Galeri Venue.css">
+    <link rel="stylesheet" 
+          href="css/footer.css" />
+
+    <!-- JAVASCRIPT -->
+    <script src="javascript/Navbar.js"></script>           <!-- Base Navbar -->
+    <script src="javascript/Navbar-Gallery.js"></script>   <!-- Khusus Gallery -->
+    <script src="javascript/Galeri Venue.js"></script>
+    <script src="javascript/footer.js"></script>
+</head>
+<body>
+    
+    <!-- ============================================================
+    NAVBAR
+    ============================================================ -->
+    <header>
+        <nav class="navbar">
+            <!-- NAVBAR UTAMA (TIDAK BERUBAH) -->
+            <a href="Akassa (Landing Page).HTML" 
+               class="navbar-logo-link">
+                <img class="navbar-logo"
+                     src="assets/images/logo/Logo Akassa.PNG"
+                     alt="akassa-logo" />
+            </a>
+            <a href="Akassa (Landing Page).HTML#home"
+               onclick="navigateAndScrollTo('Akassa (Landing Page).HTML', 'home'); 
+                        return false;">Beranda</a>
+            <a href="Akassa (Landing Page).HTML#services"
+               onclick="navigateAndScrollTo('Akassa (Landing Page).HTML', 'services'); 
+                        return false;">Pelayanan kami</a>
+            <a href="Akassa (Landing Page).HTML#about"
+               onclick="navigateAndScrollTo('Akassa (Landing Page).HTML', 'about'); 
+                        return false;">Tentang kami</a>
+            <div class="expant-arrow">
+                <div class="collapsed-arrow">
+                    <div class="collapsed-arrow"></div>
+                </div>
+            </div>
+
+            <!-- BREADCRUMBS - BARIS BAWAH NAVBAR -->
+            <div class="navbar-breadcrumbs">
+                <div class="breadcrumbs">
+                    <a href="Akassa (Landing Page).HTML">Beranda</a>
+                    <span class="breadcrumb-separator">›</span>
+                    <a href="Galleri venue.html">Galleri venue</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ============================================================
+    GALLERY VENUE SECTION
+    ============================================================ -->
+    <section class="gallery-section" 
+             id="gallery">
+        <div class="gallery-section-container">
+
+            <!-- Header -->
+            <div class="gallery-section-header">
+                <h2>Gallery Venue</h2>
+                <p>Temukan venue pernikahan impian Anda</p>
+            </div>
+
+            <!-- Filter Bar -->
+            <div class="gallery-filter-bar">
+                <div class="gallery-filter-group">
+                    <div class="gallery-filter-item">
+                        <i class="fas fa-map-pin"></i>
+                        <select id="filterLocation">
+                            <option value="Bandung">Bandung</option>
+                            <option value="Jakarta">Jakarta</option>
+                            <option value="Bali">Bali</option>
+                            <option value="Yogyakarta">Yogyakarta</option>
+                            <option value="Surabaya">Surabaya</option>
+                            <option value="Semua">Semua Lokasi</option>
+                        </select>
+                    </div>
+                    <div class="gallery-filter-item">
+                        <i class="fas fa-hotel"></i>
+                        <select id="filterVenueType">
+                            <option value="Hotel Wedding Venue">Hotel Wedding Venue</option>
+                            <option value="Garden Venue">Garden Venue</option>
+                            <option value="Beach Venue">Beach Venue</option>
+                            <option value="Ballroom">Ballroom</option>
+                            <option value="Outdoor Venue">Outdoor Venue</option>
+                            <option value="Semua">Semua Tipe</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="gallery-btn-find" 
+                        id="btnFind">
+                    <i class="fas fa-search"></i> TEMUKAN VENUE
+                </button>
+            </div>
+
+            <!-- Result Meta -->
+            <div class="gallery-result-meta">
+                <h3 id="galleryCount">12 <span>results</span></h3>
+                <div class="gallery-view-map" 
+                     id="btnViewMap">
+                    <i class="fas fa-map-marked-alt"></i> View Map
+                </div>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="gallery-grid" 
+                 id="galleryGrid">
+                <!-- Akan di-render oleh JavaScript -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ============================================================
+    LIGHTBOX
+    ============================================================ -->
+    <div class="venue-lightbox" 
+         id="venueLightbox">
+        <div class="venue-lightbox-overlay" 
+             onclick="closeVenueLightbox()"></div>
+        <div class="venue-lightbox-content">
+            <button class="venue-lightbox-close" 
+                    onclick="closeVenueLightbox()">✕</button>
+            
+            <div class="venue-lightbox-carousel-container">
+                <div class="venue-lightbox-carousel-track" 
+                     id="lightboxTrack"></div>
+                <button class="venue-lightbox-btn prev" 
+                        onclick="moveLightboxSlide(-1)">‹</button>
+                <button class="venue-lightbox-btn next" 
+                        onclick="moveLightboxSlide(1)">›</button>
+            </div>
+            
+            <div class="venue-lightbox-thumbnails" 
+                 id="lightboxThumbnails"></div>
+            <div class="venue-lightbox-info" 
+                 id="lightboxInfo">
+                <h3 class="lightbox-title">Nama Venue</h3>
+                <p class="lightbox-desc">Deskripsi venue</p>
+            </div>
+            <div class="venue-lightbox-dots" 
+                 id="lightboxDots"></div>
+        </div>
+    </div>
+    
+    <!-- ============================================================
+    FOOTER
+    ============================================================ -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <div class="footer-quotes">
+                        <p>
+                            "Pernikahan Anda mungkin hanya terjadi sekali,<br />
+                            mari jadikan momen tersebut melebihi ekspektasi<br />
+                            bersama kami, Akassa Wedding Organizer."
+                        </p>
+                    </div>
+                    <div class="footer-logo">
+                        <a href="Akassa (Landing Page).HTML">
+                            <img src="assets/images/logo/logoakassa-white.png" 
+                                 alt="Akassa Logo" />
+                        </a>
+                    </div>
+                    <div class="footer-sosmed">
+                        <a href="https://www.facebook.com/akassaweddingorganizer"
+                           class="sosmed-link facebook" target="_blank"
+                           onmouseover="hoverSocial(this, 'assets/images/logo/sosmed/facebook.png')"
+                           onmouseout="unhoverSocial(this, 'assets/images/logo/sosmed/Facebook bw.png')">
+                            <img src="assets/images/logo/sosmed/Facebook bw.png" 
+                                 alt="Facebook" />
+                        </a>
+                        <a href="https://www.instagram.com/akassawedding"
+                           class="sosmed-link instagram" 
+                           target="_blank"
+                           onmouseover="hoverSocial(this, 'assets/images/logo/sosmed/instagram.png')"
+                           onmouseout="unhoverSocial(this, 'assets/images/logo/sosmed/instagram bw.png')">
+                            <img src="assets/images/logo/sosmed/instagram bw.png" 
+                                 alt="Instagram" />
+                        </a>
+                        <a href="https://www.tiktok.com/@akassawedding"
+                           class="sosmed-link tiktok" 
+                           target="_blank"
+                           onmouseover="hoverSocial(this, 'assets/images/logo/sosmed/tik-tok.png')"
+                           onmouseout="unhoverSocial(this, 'assets/images/logo/sosmed/tik-tok black.png')">
+                            <img src="assets/images/logo/sosmed/tik-tok black.png" 
+                                 alt="TikTok" />
+                        </a>
+                        <a href="https://www.youtube.com/channel/UCvWHmKN8vLDVDwCo4a2Aalg"
+                           class="sosmed-link youtube" 
+                           target="_blank"
+                           onmouseover="hoverSocial(this, 'assets/images/logo/sosmed/youtube.png')"
+                           onmouseout="unhoverSocial(this, 'assets/images/logo/sosmed/youtube bw.png')">
+                            <img src="assets/images/logo/sosmed/youtube bw.png" 
+                                 alt="YouTube" />
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-middle">
+                    <h4 class="footer-title">Alamat</h4>
+                    <div class="footer-address">
+                        <p>Jl. Cigadung Selatan VII no. 17 Bandung</p>
+                    </div>
+                    <div class="footer-map">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3961.058064254287!2d107.6245602768187!3d-6.883648267360984!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68e76a49c193cb%3A0xb230d952dce442cf!2sAkassa%20Wedding%20Organizer!5e0!3m2!1sen!2sid!4v1738329735223!5m2!1sen!2sid"
+                            width="100%" 
+                            height="200" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+                <div class="footer-right">
+                    <h4 class="footer-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="Akassa (Landing Page).HTML#about"
+                               onclick="navigateAndScrollTo('Akassa (Landing Page).HTML', 'about'); 
+                                        return false;">Tentang Kami</a></li>
+                        <li><a href="Akassa (Landing Page).HTML#services"
+                               onclick="navigateAndScrollTo('Akassa (Landing Page).HTML', 'services'); 
+                                        return false;">Pelayanan Kami</a></li>
+                        <li><a href="List Blog.HTML">Blog</a></li>
+                        <li><a href="#">Menjadi Partner</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-watermark">
+                    <p>design website ini hanya ditujukan hanya untuk belajar desain dan iseng iseng saja (IG: @ccodestyle)</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

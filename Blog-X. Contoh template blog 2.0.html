@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<!-- Mendefinisikan tipe dokumen sebagai HTML5 -->
+<html>
+<head>
+    <meta name="viewport" 
+          content="width=device-width, initial-scale=1" />
+    <meta charset="utf-8" />
+
+    <!-- CSS -->
+    <link rel="stylesheet" 
+          href="css/nav bar.css" />
+    <link rel="stylesheet" 
+          href="css/footer.css" />
+    <link href="css/Blog-X. Contoh template blog.css" 
+          rel="stylesheet" />
+
+    <!-- JAVASCRIPT -->
+    <script src="javascript/Navbar.js"></script>              <!-- Base Navbar -->
+    <script src="javascript/Navbar-Blog Post.js"></script>    <!-- Khusus Blog -->
+    <script src="javascript/footer.js"></script>
+
+    <!-- ============================================================
+    CSS INLINE UNTUK SLIDESHOW
+    ============================================================ -->
+    <style>
+        /* Container utama slideshow - mengatur posisi dan ukuran */
+        .slideshow-container {
+            position: relative;       /* Untuk positioning absolute pada child */
+            width: 100%;             /* Lebar penuh container */
+            max-width: 800px;        /* Batas maksimal lebar */
+            margin: 0 auto;          /* Membuat container di tengah */
+            overflow: hidden;        /* Menyembunyikan konten yang keluar */
+            border-radius: 8px;      /* Membuat sudut melengkung */
+        }
+        
+        /* Gambar dalam slideshow - transisi halus saat berganti */
+        .slideshow-container .slide-img {
+            width: 100%;             /* Lebar penuh container */
+            height: auto;            /* Tinggi otomatis sesuai proporsi */
+            display: block;          /* Menghilangkan spasi bawah gambar */
+            transition: opacity 0.8s ease; /* Transisi opacity halus 0.8 detik */
+        }
+        
+        /* Kontrol indikator slideshow (dot) */
+        .slideshow-controls {
+            position: absolute;      /* Posisi absolut di dalam container */
+            bottom: 15px;            /* Jarak dari bawah 15px */
+            left: 50%;              /* Posisi dari kiri 50% */
+            transform: translateX(-50%); /* Menggeser ke kiri 50% agar center */
+            display: flex;           /* Menggunakan flexbox untuk layout */
+            gap: 10px;              /* Jarak antar dot 10px */
+            z-index: 10;            /* Memastikan di atas gambar */
+        }
+        
+        /* Style untuk setiap dot indikator */
+        .slideshow-controls .dot {
+            width: 12px;             /* Lebar dot 12px */
+            height: 12px;            /* Tinggi dot 12px */
+            border-radius: 50%;      /* Membuat dot berbentuk lingkaran */
+            cursor: pointer;         /* Mengubah cursor menjadi pointer */
+            display: inline-block;   /* Menampilkan inline block */
+            transition: all 0.3s ease; /* Transisi semua properti 0.3 detik */
+            border: 2px solid rgba(255,255,255,0.8); /* Border putih transparan */
+        }
+        
+        /* Dot aktif - berwarna biru dan lebih besar */
+        .slideshow-controls .dot.active {
+            background: #057fe2;      /* Warna biru brand Akassa */
+            border-color: #057fe2;    /* Border warna biru */
+            transform: scale(1.2);    /* Membesarkan dot 20% */
+        }
+        
+        /* Dot tidak aktif - transparan */
+        .slideshow-controls .dot.inactive {
+            background: rgba(255,255,255,0.4); /* Putih transparan */
+            border-color: rgba(255,255,255,0.4); /* Border transparan */
+        }
+        
+        /* Efek hover pada dot */
+        .slideshow-controls .dot:hover {
+            transform: scale(1.3);     /* Membesarkan dot 30% saat di-hover */
+        }
+        
+        /* Style caption gambar */
+        .post-image figcaption {
+            text-align: center;        /* Teks di tengah */
+            font-size: 0.9rem;        /* Ukuran font 0.9rem */
+            color: #666;              /* Warna abu-abu */
+            margin-top: 8px;          /* Jarak dari gambar 8px */
+            font-style: italic;       /* Teks miring */
+        }
+        
+        /* ===== RESPONSIVE SLIDESHOW ===== */
+        /* Untuk tablet dan mobile */
+        @media (max-width: 768px) {
+            .slideshow-container {
+                max-width: 100%;       /* Lebar penuh pada mobile */
+            }
+            .slideshow-controls .dot {
+                width: 10px;           /* Dot lebih kecil di mobile */
+                height: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================
+    NAVBAR
+    ============================================================ -->
+    <header>
+        <nav class="navbar">
+            <!-- NAVBAR UTAMA (TIDAK BERUBAH) -->
+            <a href="Akassa (Landing Page).HTML" 
+               class="navbar-logo-link">
+                <img class="navbar-logo"
+                     src="assets/images/logo/Logo Akassa.PNG"
+                     alt="akassa-logo" />
+            </a>
+            <a href="Akassa (Landing Page).HTML#home"
+               onclick="navigateAndScrollTo('Akassa (Landing Page).HTML', 'home'); 
+                        return false;">Beranda</a>
+            <a href="Akassa (Landing Page).HTML#services"
+               onclick="navigateAndScrollTo('Akassa (Landing Page).HTML', 'services'); 
+                        return false;">Pelayanan kami</a>
+            <a href="Akassa (Landing Page).HTML#about"
+               onclick="navigateAndScrollTo('Akassa (Landing Page).HTML', 'about'); 
+                        return false;">Tentang kami</a>
+            <div class="expant-arrow">
+                <div class="collapsed-arrow">
+                    <div class="collapsed-arrow"></div>
+                </div>
+            </div>
+
+            <!-- BREADCRUMBS - BARIS BAWAH NAVBAR -->
+            <div class="navbar-breadcrumbs">
+                <div class="breadcrumbs">
+                    <a href="Akassa (Landing Page).HTML">Beranda</a>
+                    <span class="breadcrumb-separator">›</span>
+                    <a href="List Blog.HTML">Blog</a>
+                    <span class="breadcrumb-separator">›</span>
+                    <span class="breadcrumb-current">Contoh template blog 2.0</span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ============================================================
+    KONTEN BLOG
+    ============================================================ -->
+    <!-- Container utama dengan class untuk layout blog -->
+    <div class="container content blog-page">
+        <!-- BAGIAN KIRI: AREA KONTEN UTAMA -->
+        <div class="area-kiri">
+            <!-- Artikel utama blog -->
+            <div class="blog-post">
+                <!-- Judul artikel (H1) -->
+                <h1 class="post-title">Template Post Blog</h1>
+                
+                <!-- Meta informasi artikel (penulis, tanggal, kategori, komentar) -->
+                <div class="post-meta">
+                    <span class="post-author">Pembuat</span>
+                    <span class="post-date">| Feb 10, 2025</span>
+                    <span class="post-category">| Tidak terkategori</span>
+                    <span class="post-comments">| 0 Komentar</span>
+                </div>
+                
+                <!-- Konten artikel -->
+                <div class="post-content">
+                    
+                    <!-- ==========================================
+                    GAMBAR 1 - thumbnail
+                    ========================================== -->
+                    <!-- Figure adalah container untuk gambar dan caption -->
+                    <figure class="post-image">
+                        <div class="slideshow-container"
+                             id="Gambar thumbnail">
+                            <img class="slide-img" 
+                                 src="assets/images/thumbnails/thumbnail wo web design dah jadi nich.jpg"
+                                 alt="Gambar thumbnail"
+                                 style="display: block;
+                                        margin: 0 auto;
+                                        height: auto;
+                                        width: 100%;
+                                        max-width: 400px;" />
+                        </div>
+                        <!-- Caption / keterangan gambar -->
+                        <figcaption>Gambar 1: thumbnail wo web design dah jadi nich</figcaption>
+                    </figure>
+                    
+                    <!-- Paragraf pembuka artikel -->
+                    <p>
+                        Paragraf pembuka. ini cuman untuk template doang ini cuman untuk template doang ini cuman untuk template doang ini cuman untuk template doang ini cuman untuk template doang ini cuman untuk template doang ini cuman untuk template doang ini cuman untuk template doang ini cuman untuk template doang ini cuman untuk template doang ini cuman untuk template doang ini cuman untuk template doang ini cuman untuk template doang ini cuman untuk template doang ini cuman untuk template doang ini cuman untuk template doang ini cuman untuk template doang ini cuman untuk template doang ini cuman untuk template doang ini cuman untuk template doang ini cuman untuk template doang
+                    </p>
+                    
+                    <!-- ==========================================
+                    GAMBAR 2 - SLIDESHOW 1
+                    ========================================== -->
+                    <figure class="post-image">
+                        <!-- Container slideshow dengan ID 'slideshow2' -->
+                        <div class="slideshow-container"
+                             id="slideshow1"
+                             style="max-width: 600px;">
+                            <img class="slide-img" 
+                                 src="assets/images/photos/contoh post gambar 1.jpg"
+                                 alt="Gambar artikel 2"
+                                 style="display: block;
+                                        margin: 0 auto;
+                                        height: auto;
+                                        width: 100%;
+                                        max-width: 400px;" />
+                            <div class="slideshow-controls"
+                                 id="controls2">
+                                <!-- 3 dot untuk navigasi 3 gambar -->
+                                <span class="dot active"
+                                      onclick="changeSlide(1, 0)"></span>
+                                <span class="dot inactive"
+                                      onclick="changeSlide(1, 1)"></span>
+                                <span class="dot inactive"
+                                      onclick="changeSlide(1, 2)"></span>
+                            </div>
+                        </div>
+                        <figcaption>Gambar 2: thumbnail wo web design dah jadi nich</figcaption>
+                    </figure>
+                    
+                    <!-- Heading 2 untuk sub judul -->
+                    <h2>1.  ini cuman untuk template doang</h2>
+                    <!-- Paragraf konten -->
+                    <p>
+                        Paragraf 1.  ini cuman untuk template doang ini cuman untuk template doang ini cuman untuk template doang ini cuman untuk template doang ini cuman untuk template doang ini cuman untuk template doang ini cuman untuk template doang ini cuman untuk template doang ini cuman untuk template doang ini cuman untuk template doang ini cuman untuk template doang ini cuman untuk template doang ini cuman untuk template doang ini cuman untuk template doang ini cuman untuk template doang ini cuman untuk template doang ini cuman untuk template doang ini cuman untuk template doang ini cuman untuk template doang ini cuman untuk template doang ini cuman untuk template doang
+                    </p>
+                    
+                    <!-- ==========================================
+                    GAMBAR 3 - SLIDESHOW 2
+                    ========================================== -->
+                    <figure class="post-image">
+                        <div class="slideshow-container" 
+                             id="slideshow3" 
+                             style="max-width: 600px;">
+                            <img class="slide-img" 
+                                 src="assets/images/photos/contoh post gambar 1.jpg"
+                                 alt="Gambar artikel 3"
+                                 style="display: block;
+                                        margin: 0 auto;
+                                        height: auto;
+                                        width: 100%;
+                                        max-width: 400px;" />
+                            <div class="slideshow-controls"
+                                 id="controls3">
+                                <span class="dot active"
+                                      onclick="changeSlide(2, 0)"></span>
+                                <span class="dot inactive"
+                                      onclick="changeSlide(2, 1)"></span>
+                                <span class="dot inactive"
+                                      onclick="changeSlide(2, 2)"></span>
+                            </div>
+                        </div>
+                        <figcaption>Gambar 3: thumbnail wo web design dah jadi nich</figcaption>
+                    </figure>
+                    
+                    <h2>2. Pembahasan bla bla bla</h2>
+                    <p>
+                        Paragraf 2. bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla 
+                    </p>
+                    
+                    <!-- ==========================================
+                    GAMBAR 4 - SLIDESHOW 3
+                    ========================================== -->
+                    <figure class="post-image">
+                        <div class="slideshow-container"
+                             id="slideshow4"
+                             style="max-width: 600px;">
+                            <img class="slide-img" 
+                                 src="assets/images/photos/contoh post gambar 1.jpg"
+                                 alt="Gambar artikel 4"
+                                 style="display: block;
+                                        margin: 0 auto;
+                                        height: auto;
+                                        width: 100%;
+                                        max-width: 400px;" />
+                            <div class="slideshow-controls"
+                                        id="controls4">
+                                <span class="dot active"
+                                             onclick="changeSlide(3, 0)"></span>
+                                <span class="dot inactive"
+                                             onclick="changeSlide(3, 1)"></span>
+                                <span class="dot inactive"
+                                             onclick="changeSlide(3, 2)"></span>
+                            </div>
+                        </div>
+                        <figcaption>Gambar 4: thumbnail wo web design dah jadi nich</figcaption>
+                    </figure>
+                    
+                    <h2>3. Pembahasan bla bla bla</h2>
+                    <p>
+                        Paragraf 3. bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla 
+                    </p>
+                    
+                    <h2>4. Pembahasan bla bla bla</h2>
+                    <p>
+                        Paragraf 4. bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla 
+                    </p>
+                    
+                    <h2>5. Pembahasan bla bla bla</h2>
+                    <p>
+                        Paragraf 5. bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla 
+                    </p>
+                    
+                    <h2>6. Pembahasan bla bla bla</h2>
+                    <p>
+                        Paragraf 6. bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla 
+                    </p>
+                    
+                    <h2>7. Pembahasan bla bla bla</h2>
+                    <p>
+                        Paragraf 7. bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla 
+                    </p>
+                    
+                    <!-- Paragraf penutup artikel -->
+                    <p class="post-closing">
+                        Paragraf 8. bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla 
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================
+        BAGIAN KANAN: SIDEBAR
+        ============================================================ -->
+        <div class="sidebar">
+            <!-- Widget: Postingan Terbaru -->
+            <div class="sidebar-widget">
+                <h3 class="widget-title">Postingan Terbaru</h3>
+                <ul class="widget-list">
+                    <li><a href="#">ke blog lain 1</a></li>
+                    <li><a href="#">ke blog lain 2</a></li>
+                    <li><a href="#">ke blog lain 3</a></li>
+                    <li><a href="#">ke blog lain 4</a></li>
+                    <li><a href="#">ke blog lain 5</a></li>
+                </ul>
+            </div>
+
+            <!-- Widget: Komentar Terbaru -->
+            <div class="sidebar-widget">
+                <h3 class="widget-title">Komentar Terbaru</h3>
+                <ul class="widget-list">
+                    <!-- Class no-comments untuk pesan ketika tidak ada komentar -->
+                    <li class="no-comments">Tidak ada komentar muncul</li>
+                </ul>
+            </div>
+
+            <!-- Widget: Arsip -->
+            <div class="sidebar-widget">
+                <h3 class="widget-title">Arsip</h3>
+                <ul class="widget-list">
+                    <li><a href="#">February 2025</a></li>
+                </ul>
+            </div>
+
+            <!-- Widget: Kategori -->
+            <div class="sidebar-widget">
+                <h3 class="widget-title">Kategori</h3>
+                <ul class="widget-list">
+                    <li><a href="#">Tidak terkategori</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    FOOTER
+    ============================================================ -->
+    <footer>
+        <div class="footer-container">
+            <!-- Konten footer dalam 3 kolom -->
+            <div class="footer-content">
+
+                <!-- ===== KOLOM KIRI: Quotes dan Logo ===== -->
+                <div class="footer-left">
+                    <!-- Quotes / motto perusahaan -->
+                    <div class="footer-quotes">
+                        <p>
+                            "Pernikahan Anda mungkin hanya terjadi sekali,<br />
+                            mari jadikan momen tersebut melebihi ekspektasi<br />
+                            bersama kami, Akassa Wedding Organizer."
+                        </p>
+                    </div>
+                    <!-- Logo footer (versi putih) -->
+                    <div class="footer-logo">
+                        <a href="Akassa (Landing Page).HTML">
+                            <img src="assets/images/logo/logoakassa-white.png"
+                                 alt="Akassa Logo" />
+                        </a>
+                    </div>
+                    <!-- Link sosial media -->
+                    <div class="footer-sosmed">
+                        <!-- Facebook -->
+                        <a href="https://www.facebook.com/akassaweddingorganizer"
+                           class="sosmed-link facebook"
+                           title="Tengok Kami Lewat Facebook"
+                           target="_blank"
+                           onmouseover="hoverSocial(this, 'assets/images/logo/sosmed/facebook.png')"
+                           onmouseout="unhoverSocial(this, 'assets/images/logo/sosmed/Facebook bw.png')">
+                            <img src="assets/images/logo/sosmed/Facebook bw.png"
+                                 alt="Facebook" />
+                        </a>
+                        <!-- Instagram -->
+                        <a href="https://www.instagram.com/akassawedding"
+                           class="sosmed-link instagram"
+                           title="Ikuti Kami Lewat Instagram"
+                           target="_blank"
+                           onmouseover="hoverSocial(this, 'assets/images/logo/sosmed/instagram.png')"
+                           onmouseout="unhoverSocial(this, 'assets/images/logo/sosmed/instagram bw.png')">
+                            <img src="assets/images/logo/sosmed/instagram bw.png"
+                                 alt="Instagram" />
+                        </a>
+                        <!-- TikTok -->
+                        <a href="https://www.tiktok.com/@akassawedding"
+                           class="sosmed-link tiktok"
+                           title="Temukan Kami Lewat Tik-Tok"
+                           target="_blank"
+                           onmouseover="hoverSocial(this, 'assets/images/logo/sosmed/tik-tok.png')"
+                           onmouseout="unhoverSocial(this, 'assets/images/logo/sosmed/tik-tok black.png')">
+                            <img src="assets/images/logo/sosmed/tik-tok black.png"
+                                 alt="TikTok" />
+                        </a>
+                        <!-- YouTube -->
+                        <a href="https://www.youtube.com/channel/UCvWHmKN8vLDVDwCo4a2Aalg"
+                           class="sosmed-link youtube"
+                           title="Subscribe Youtube Kami"
+                           target="_blank"
+                           onmouseover="hoverSocial(this, 'assets/images/logo/sosmed/youtube.png')"
+                           onmouseout="unhoverSocial(this, 'assets/images/logo/sosmed/youtube bw.png')">
+                            <img src="assets/images/logo/sosmed/youtube bw.png"
+                                 alt="YouTube" />
+                        </a>
+                    </div>
+                </div>
+
+                <!-- ===== KOLOM TENGAH: Alamat ===== -->
+                <div class="footer-middle">
+                    <h4 class="footer-title">Alamat</h4>
+                    <!-- Alamat fisik perusahaan -->
+                    <div class="footer-address">
+                        <p>Jl. Cigadung Selatan VII no. 17 Bandung</p>
+                    </div>
+                    <!-- Google Maps embed -->
+                    <div class="footer-map">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3961.058064254287!2d107.6245602768187!3d-6.883648267360984!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68e76a49c193cb%3A0xb230d952dce442cf!2sAkassa%20Wedding%20Organizer!5e0!3m2!1sen!2sid!4v1738329735223!5m2!1sen!2sid"
+                            width="100%"
+                            height="200"
+                            style="border:0;"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+
+                <!-- ===== KOLOM KANAN: Quick Links ===== -->
+                <div class="footer-right">
+                    <h4 class="footer-title">Quick Links</h4>
+                    <!-- Daftar link cepat -->
+                    <ul class="footer-links">
+                        <li><a href="Akassa (Landing Page).HTML#about"
+                               onclick="navigateAndScrollTo('Akassa (Landing Page).HTML', 'about');
+                                        return false;">Tentang Kami</a></li>
+                        <li><a href="Akassa (Landing Page).HTML#services"
+                               onclick="navigateAndScrollTo('Akassa (Landing Page).HTML', 'services');
+                                        return false;">Pelayanan Kami</a></li>
+                        <li><a href="List Blog.HTML">Blog</a></li>
+                        <li><a href="#">Menjadi Partner</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- ===== FOOTER BAWAH ===== -->
+            <div class="footer-bottom">
+                <!-- Watermark / credit -->
+                <div class="footer-watermark">
+                    <p>design website ini hanya ditujukan hanya untuk belajar desain dan iseng iseng saja (IG: @ccodestyle)</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================================
+    JAVASCRIPT SLIDESHOW
+    ============================================================ -->
+    <script>
+        // ============================================================
+        // SLIDESHOW UNTUK BLOG
+        // ============================================================
+
+        // ============================================================
+        // DATA GAMBAR UNTUK SLIDESHOW
+        // ============================================================
+        // Objek yang berisi daftar gambar untuk setiap slideshow
+        // Key: nomor slideshow (<slide show ke berapa> - <slide ke berapa>), Value: array gambar (3 gambar)
+        var slideshowImages = {
+            1: [
+                'assets/images/photos/contoh post gambar 1.jpg',
+                'assets/images/photos/contoh post gambar 2.jpg',
+                'assets/images/photos/contoh post gambar 3.jpg'
+            ],
+            2: [
+                'assets/images/photos/contoh post gambar 1.jpg',
+                'assets/images/photos/contoh post gambar 2.jpg',
+                'assets/images/photos/contoh post gambar 3.jpg'
+            ],
+            3: [
+                'assets/images/photos/contoh post gambar 1.jpg',
+                'assets/images/photos/contoh post gambar 2.jpg',
+                'assets/images/photos/contoh post gambar 3.jpg'
+            ],
+            4: [
+                'assets/images/photos/contoh post gambar 1.jpg',
+                'assets/images/photos/contoh post gambar 2.jpg',
+                'assets/images/photos/contoh post gambar 3.jpg'
+            ],
+            5: [
+                'assets/images/photos/contoh post gambar 1.jpg',
+                'assets/images/photos/contoh post gambar 2.jpg',
+                'assets/images/photos/contoh post gambar 3.jpg'
+            ],
+            6: [
+                'assets/images/photos/contoh post gambar 1.jpg',
+                'assets/images/photos/contoh post gambar 2.jpg',
+                'assets/images/photos/contoh post gambar 3.jpg'
+            ],
+            7: [
+                'assets/images/photos/contoh post gambar 1.jpg',
+                'assets/images/photos/contoh post gambar 2.jpg',
+                'assets/images/photos/contoh post gambar 3.jpg'
+            ],
+            8: [
+                'assets/images/photos/contoh post gambar 1.jpg',
+                'assets/images/photos/contoh post gambar 2.jpg',
+                'assets/images/photos/contoh post gambar 3.jpg'
+            ],
+            9: [
+                'assets/images/photos/contoh post gambar 1.jpg',
+                'assets/images/photos/contoh post gambar 2.jpg',
+                'assets/images/photos/contoh post gambar 3.jpg'
+            ]
+        };
+
+        // ============================================================
+        // STATE SLIDESHOW
+        // ============================================================
+        // Menyimpan indeks gambar yang sedang aktif untuk setiap slideshow
+        // Key: nomor slideshow, Value: indeks gambar (0, 1, atau 2)
+        var slideIndex = {
+            1: 0, 2: 0, 3: 0, 4: 0, 5: 0,
+            6: 0, 7: 0, 8: 0, 9: 0
+        };
+
+        // Menyimpan interval auto-slide untuk setiap slideshow
+        // Key: nomor slideshow, Value: ID interval
+        var slideIntervals = {
+            1: null, 2: null, 3: null, 4: null, 5: null,
+            6: null, 7: null, 8: null, 9: null
+        };
+
+        // ============================================================
+        // FUNGSI UNTUK MENGUBAH SLIDE
+        // ============================================================
+        // Parameter:
+        //   - slideshowId: nomor slideshow (1-9)
+        //   - index: indeks gambar yang ingin ditampilkan (0, 1, atau 2)
+        function changeSlide(slideshowId, index) {
+            // Cari container slideshow berdasarkan ID
+            var container = document.getElementById('slideshow' + slideshowId);
+            if (!container) return; // Jika tidak ditemukan, keluar dari fungsi
+            
+            // Cari elemen gambar di dalam container
+            var img = container.querySelector('.slide-img');
+            // Cari semua dot indikator di dalam container
+            var controls = container.querySelectorAll('.dot');
+            
+            // Jika gambar atau kontrol tidak ditemukan, keluar
+            if (!img || !controls) return;
+            
+            // Dapatkan daftar gambar untuk slideshow ini
+            var images = slideshowImages[slideshowId];
+            // Jika tidak ada gambar, keluar
+            if (!images || images.length === 0) return;
+            
+            // ===== UPDATE GAMBAR =====
+            // Ubah src gambar ke gambar yang dipilih
+            img.src = images[index];
+            // Simpan indeks yang sedang aktif
+            slideIndex[slideshowId] = index;
+            
+            // ===== UPDATE INDIKATOR DOT =====
+            // Loop melalui semua dot
+            controls.forEach(function(dot, i) {
+                if (i === index) {
+                    // Jika dot ini adalah yang aktif, beri class 'active'
+                    dot.className = 'dot active';
+                } else {
+                    // Jika tidak, beri class 'inactive'
+                    dot.className = 'dot inactive';
+                }
+            });
+        }
+
+        // ============================================================
+        // FUNGSI UNTUK AUTO SLIDE OTOMATIS
+        // ============================================================
+        // Parameter:
+        //   - slideshowId: nomor slideshow (1-9)
+        //   - interval: jeda waktu dalam milidetik (default 3000ms = 3 detik)
+        function startAutoSlide(slideshowId, interval) {
+            // Hentikan auto slide sebelumnya jika ada
+            stopAutoSlide(slideshowId);
+            
+            // Buat interval baru
+            slideIntervals[slideshowId] = setInterval(function() {
+                // Dapatkan daftar gambar
+                var images = slideshowImages[slideshowId];
+                if (!images || images.length === 0) return;
+                
+                // Hitung indeks gambar berikutnya (loop kembali ke 0 jika sudah di akhir)
+                var nextIndex = (slideIndex[slideshowId] + 1) % images.length;
+                
+                // Pindah ke gambar berikutnya
+                changeSlide(slideshowId, nextIndex);
+            }, interval || 3000); // Gunakan interval yang diberikan atau default 3 detik
+        }
+
+        // ============================================================
+        // FUNGSI UNTUK MENGHENTIKAN AUTO SLIDE
+        // ============================================================
+        // Parameter:
+        //   - slideshowId: nomor slideshow (1-9)
+        function stopAutoSlide(slideshowId) {
+            // Jika ada interval yang berjalan, hentikan
+            if (slideIntervals[slideshowId]) {
+                clearInterval(slideIntervals[slideshowId]); // Hapus interval
+                slideIntervals[slideshowId] = null; // Reset ke null
+            }
+        }
+
+        // ============================================================
+        // INISIALISASI SLIDESHOW SAAT HALAMAN DIMUAT
+        // ============================================================
+        // Event listener yang dijalankan setelah DOM selesai dimuat
+        document.addEventListener('DOMContentLoaded', function() {
+            // Daftar semua ID slideshow yang akan diinisialisasi
+            var slideshowIds = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+            
+            // Loop melalui setiap slideshow
+            slideshowIds.forEach(function(id) {
+                // Cari container slideshow
+                var container = document.getElementById('slideshow' + id);
+                if (container) {
+                    // ===== MULAI AUTO SLIDE =====
+                    // Tunggu 500ms sebelum memulai agar semua elemen siap
+                    setTimeout(function() {
+                        startAutoSlide(id, 3000); // Mulai auto slide setiap 3 detik
+                    }, 500);
+                    
+                    // ===== PAUSE SAAT HOVER =====
+                    // Saat mouse masuk ke area slideshow, hentikan auto slide
+                    container.addEventListener('mouseenter', function() {
+                        stopAutoSlide(id);
+                    });
+                    
+                    // Saat mouse keluar dari area slideshow, mulai ulang auto slide
+                    container.addEventListener('mouseleave', function() {
+                        startAutoSlide(id, 3000);
+                    });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

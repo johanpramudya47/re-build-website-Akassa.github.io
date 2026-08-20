@@ -1,0 +1,1306 @@
+/* ============================================================
+   GALLERY VENUE SECTION
+   ============================================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+    background: #f8f5f2;
+}
+
+.gallery-section {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding-top: 150px;
+    padding-left: 20px;
+    padding-right: 20px;
+    background: #ffffff;
+    border-radius: 28px;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.06);
+}
+
+.gallery-section-container {
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+/* ===== HEADER ===== */
+.gallery-section-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.gallery-section-header h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #057fe2;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+    position: relative;
+    display: inline-block;
+}
+
+.gallery-section-header h2::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(135deg, #057fe2, #1b6eaf);
+    border-radius: 2px;
+}
+
+.gallery-section-header p {
+    font-size: 1.1rem;
+    color: #666;
+    font-weight: 300;
+    margin-top: 15px;
+}
+
+/* ===== FILTER BAR ===== */
+.gallery-filter-bar {
+    background: #f8f9fa;
+    padding: 1.5rem 2rem;
+    border-radius: 28px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+    margin-bottom: 2.5rem;
+    border: 1px solid #e8e8e8;
+}
+
+.gallery-filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.2rem 2rem;
+}
+
+.gallery-filter-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: #1e1e2a;
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.gallery-filter-item i {
+    color: #057fe2;
+    font-size: 1rem;
+    width: 18px;
+}
+
+.gallery-filter-item select {
+    border: 2px solid #e0e0e0;
+    background: #ffffff;
+    padding: 0.5rem 1rem;
+    border-radius: 40px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #1e1e2a;
+    outline: none;
+    cursor: pointer;
+    min-width: 150px;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+.gallery-filter-item select:hover {
+    border-color: #057fe2;
+}
+
+.gallery-filter-item select:focus {
+    border-color: #057fe2;
+    box-shadow: 0 0 0 3px rgba(5, 127, 226, 0.1);
+}
+
+.gallery-btn-find {
+    background: linear-gradient(135deg, #057fe2, #1b6eaf);
+    color: white;
+    border: none;
+    padding: 0.6rem 2.5rem;
+    border-radius: 40px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(5, 127, 226, 0.25);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.gallery-btn-find:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(5, 127, 226, 0.35);
+    background: linear-gradient(135deg, #1b6eaf, #0a4a7a);
+}
+
+/* ===== RESULT META ===== */
+.gallery-result-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.gallery-result-meta h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #1e1e2a;
+}
+
+.gallery-result-meta h3 span {
+    font-weight: 400;
+    color: #7b6b60;
+    margin-left: 0.3rem;
+}
+
+.gallery-view-map {
+    color: #057fe2;
+    font-weight: 500;
+    font-size: 0.95rem;
+    background: white;
+    padding: 0.4rem 1.2rem;
+    border-radius: 40px;
+    cursor: pointer;
+    border: 2px solid #057fe2;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.gallery-view-map:hover {
+    background: #057fe2;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(5, 127, 226, 0.25);
+}
+
+/* ===== GALLERY GRID ===== */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.8rem;
+}
+
+/* ===== GALLERY CARD ===== */
+.gallery-card {
+    background: white;
+    border-radius: 24px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.03);
+    padding: 1.5rem 1.2rem 1.2rem;
+    transition: all 0.3s ease;
+    border: 1px solid #f0eae6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.gallery-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #057fe2, #1b6eaf);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.gallery-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(5, 127, 226, 0.08);
+    border-color: #d0ddea;
+}
+
+.gallery-card:hover::before {
+    opacity: 1;
+}
+
+.gallery-card .gallery-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #057fe2;
+    flex-shrink: 0;
+    background: #e8f0fe;
+    transition: all 0.3s ease;
+    margin-bottom: 12px;
+}
+
+.gallery-card:hover .gallery-avatar {
+    border-color: #1b6eaf;
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(5, 127, 226, 0.2);
+}
+
+.gallery-card .gallery-avatar.fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #057fe2, #1b6eaf);
+    color: white;
+    font-size: 2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.gallery-card .gallery-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #1e1e2a;
+    line-height: 1.3;
+    margin-bottom: 2px;
+}
+
+.gallery-card .gallery-type {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #057fe2;
+    background: #e8f0fe;
+    display: inline-block;
+    padding: 0.2rem 1rem;
+    border-radius: 30px;
+    letter-spacing: 0.3px;
+    margin: 4px auto 8px auto;
+}
+
+.gallery-card .gallery-loc {
+    font-size: 0.82rem;
+    color: #4d3e35;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    margin-bottom: 8px;
+    font-weight: 450;
+}
+
+.gallery-card .gallery-loc i {
+    color: #057fe2;
+    font-size: 0.75rem;
+}
+
+.gallery-card .gallery-details {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem 0.8rem;
+    margin-top: 0.2rem;
+    font-size: 0.82rem;
+}
+
+.gallery-card .venue-badge {
+    background: #f3eeea;
+    padding: 0.2rem 0.9rem;
+    border-radius: 30px;
+    font-weight: 500;
+    color: #2d241e;
+    font-size: 0.75rem;
+}
+
+.gallery-card .guest-range {
+    color: #2d241e;
+    font-weight: 500;
+    font-size: 0.75rem;
+    background: #f3eeea;
+    padding: 0.2rem 0.9rem;
+    border-radius: 30px;
+}
+
+.gallery-card .card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-top: 0.8rem;
+    border-top: 1px solid #f0eae6;
+    padding-top: 0.8rem;
+}
+
+.gallery-card .venue-count {
+    background: #f3eeea;
+    padding: 0.2rem 0.9rem;
+    border-radius: 30px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #2d241e;
+}
+
+.gallery-card .rating {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: #f5b342;
+    font-weight: 600;
+    font-size: 0.82rem;
+}
+
+.gallery-card .rating .no-star {
+    color: #d6cec7;
+}
+
+.gallery-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.gallery-empty i {
+    font-size: 3rem;
+    color: #ccc;
+    margin-bottom: 20px;
+}
+
+.gallery-empty h3 {
+    color: #666;
+    font-weight: 400;
+}
+
+.gallery-empty p {
+    color: #999;
+    margin-top: 10px;
+}
+
+/* ============================================================
+   LIGHTBOX - DUA BARIS DENGAN PENANDA ROW
+   ============================================================ */
+.venue-lightbox {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999;
+    animation: fadeIn 0.3s ease;
+}
+
+.venue-lightbox.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.venue-lightbox-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(8px);
+}
+
+.venue-lightbox-content {
+    position: relative;
+    z-index: 10000;
+    max-width: 1100px;
+    width: 95%;
+    max-height: 95vh;
+    background: #1a1a2e;
+    border-radius: 24px;
+    padding: 20px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8);
+    animation: scaleIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    overflow-y: auto;
+}
+
+.venue-lightbox-close {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.venue-lightbox-close:hover {
+    background: #e74c3c;
+    border-color: #e74c3c;
+    transform: rotate(90deg);
+}
+
+.venue-lightbox-carousel-container {
+    position: relative;
+    width: 100%;
+    height: 450px;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #0a0a12;
+}
+
+.venue-lightbox-carousel-track {
+    display: flex;
+    height: 100%;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    will-change: transform;
+}
+
+.venue-lightbox-slide {
+    flex: 0 0 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #0a0a12;
+}
+
+.venue-lightbox-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.venue-lightbox-slide.venue-video-slide {
+    background: #000;
+}
+
+.venue-lightbox-slide .venue-video-wrapper {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.venue-lightbox-slide .venue-video-wrapper iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.venue-lightbox-slide-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 20px 30px;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+    color: white;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.venue-lightbox-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.venue-lightbox-btn:hover {
+    background: rgba(5, 127, 226, 0.8);
+    border-color: #057fe2;
+    transform: translateY(-50%) scale(1.1);
+}
+
+.venue-lightbox-btn.prev {
+    left: 16px;
+}
+
+.venue-lightbox-btn.next {
+    right: 16px;
+}
+
+/* ============================================================
+   LIGHTBOX THUMBNAILS - DUA BARIS DENGAN PENANDA ROW
+   ============================================================ */
+.venue-lightbox-thumbnails {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px 8px 8px 8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: #057fe2 transparent;
+    max-height: 240px;
+}
+
+.venue-lightbox-thumbnails::-webkit-scrollbar {
+    height: 4px;
+}
+
+.venue-lightbox-thumbnails::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.venue-lightbox-thumbnails::-webkit-scrollbar-thumb {
+    background: #057fe2;
+    border-radius: 4px;
+}
+
+/* Row pertama - thumbnail utama */
+.venue-lightbox-thumb-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    padding-left: 4px;
+    scrollbar-width: thin;
+    scrollbar-color: #057fe2 transparent;
+    min-height: 60px;
+    flex-wrap: nowrap;
+}
+
+.venue-lightbox-thumb-row::-webkit-scrollbar {
+    height: 3px;
+}
+
+.venue-lightbox-thumb-row::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.venue-lightbox-thumb-row::-webkit-scrollbar-thumb {
+    background: #057fe2;
+    border-radius: 4px;
+}
+
+/* Row kedua - thumbnail tambahan */
+.venue-lightbox-thumb-row-secondary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    padding-left: 4px;
+    scrollbar-width: thin;
+    scrollbar-color: #f5b342 transparent;
+    min-height: 50px;
+    flex-wrap: nowrap;
+}
+
+.venue-lightbox-thumb-row-secondary::-webkit-scrollbar {
+    height: 3px;
+}
+
+.venue-lightbox-thumb-row-secondary::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.venue-lightbox-thumb-row-secondary::-webkit-scrollbar-thumb {
+    background: #f5b342;
+    border-radius: 4px;
+}
+
+/* Thumbnail utama (baris pertama) */
+.venue-lightbox-thumb {
+    flex: 0 0 80px;
+    height: 55px;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: all 0.3s ease;
+    position: relative;
+    background: #2a2a3e;
+    flex-shrink: 0;
+}
+
+.venue-lightbox-thumb:hover {
+    transform: scale(1.05);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.venue-lightbox-thumb.active {
+    border-color: #057fe2;
+    box-shadow: 0 0 20px rgba(5, 127, 226, 0.4);
+}
+
+.venue-lightbox-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.venue-lightbox-thumb .thumb-video-badge {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 28px;
+    height: 28px;
+    background: rgba(255, 0, 0, 0.85);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 12px;
+    border: 2px solid white;
+}
+
+/* Thumbnail sekunder (baris kedua) */
+.venue-lightbox-thumb-secondary {
+    flex: 0 0 65px;
+    height: 45px;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+    position: relative;
+    background: #2a2a3e;
+    opacity: 0.7;
+    flex-shrink: 0;
+}
+
+.venue-lightbox-thumb-secondary:hover {
+    transform: scale(1.05);
+    border-color: rgba(255, 255, 255, 0.3);
+    opacity: 1;
+}
+
+.venue-lightbox-thumb-secondary.active {
+    border-color: #f5b342;
+    box-shadow: 0 0 15px rgba(245, 179, 66, 0.3);
+    opacity: 1;
+}
+
+.venue-lightbox-thumb-secondary img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.venue-lightbox-thumb-secondary .thumb-video-badge {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px;
+    height: 20px;
+    background: rgba(255, 0, 0, 0.85);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 9px;
+    border: 2px solid white;
+}
+
+/* Label untuk baris thumbnail */
+.venue-lightbox-thumb-label {
+    font-size: 0.65rem;
+    color: rgba(255, 255, 255, 0.4);
+    padding: 2px 6px 2px 0;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.venue-lightbox-thumb-label .count-badge {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 0 8px;
+    border-radius: 10px;
+    font-size: 0.6rem;
+    margin-left: 4px;
+}
+
+.venue-lightbox-info {
+    padding: 10px 10px 4px 10px;
+    text-align: center;
+}
+
+.lightbox-title {
+    color: white;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+
+.lightbox-desc {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.85rem;
+}
+
+/* ============================================================
+   LIGHTBOX DOTS - MAKSIMAL 10
+   ============================================================ */
+.venue-lightbox-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 0 2px 0;
+    flex-wrap: wrap;
+}
+
+.venue-lightbox-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.venue-lightbox-dot:hover {
+    background: rgba(255, 255, 255, 0.4);
+    transform: scale(1.2);
+}
+
+.venue-lightbox-dot.active {
+    background: #057fe2;
+    transform: scale(1.3);
+    box-shadow: 0 0 15px rgba(5, 127, 226, 0.4);
+}
+
+/* Indikator lebih dari 10 dot */
+.venue-lightbox-dot-more {
+    width: auto;
+    height: auto;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.15);
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.65rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    cursor: default;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    flex-shrink: 0;
+}
+
+/* ============================================================
+   STACKED THUMBNAILS - Untuk item dengan deskripsi sama
+   ============================================================ */
+
+/* Container untuk thumbnail yang ditumpuk */
+.venue-lightbox-thumb-stack {
+    flex: 0 0 80px;
+    height: 55px;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: all 0.3s ease;
+    position: relative;
+    background: #2a2a3e;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.venue-lightbox-thumb-stack:hover {
+    transform: scale(1.05);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.venue-lightbox-thumb-stack.active {
+    border-color: #057fe2;
+    box-shadow: 0 0 20px rgba(5, 127, 226, 0.4);
+}
+
+/* Gambar dalam stack - ditumpuk dengan efek offset */
+.venue-lightbox-thumb-stack .stack-images {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.venue-lightbox-thumb-stack .stack-images img {
+    position: absolute;
+    width: 70%;
+    height: 70%;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    transition: all 0.3s ease;
+}
+
+/* Posisi gambar dalam stack - efek tumpukan */
+.venue-lightbox-thumb-stack .stack-images img:nth-child(1) {
+    top: 5%;
+    left: 5%;
+    z-index: 3;
+    transform: rotate(-4deg);
+}
+
+.venue-lightbox-thumb-stack .stack-images img:nth-child(2) {
+    top: 15%;
+    left: 15%;
+    z-index: 2;
+    transform: rotate(2deg);
+}
+
+.venue-lightbox-thumb-stack .stack-images img:nth-child(3) {
+    top: 25%;
+    left: 25%;
+    z-index: 1;
+    transform: rotate(6deg);
+}
+
+/* Saat hover, gambar dalam stack sedikit bergerak */
+.venue-lightbox-thumb-stack:hover .stack-images img:nth-child(1) {
+    transform: rotate(-2deg) scale(1.05);
+    left: 3%;
+}
+
+.venue-lightbox-thumb-stack:hover .stack-images img:nth-child(2) {
+    transform: rotate(0deg) scale(1.05);
+    left: 12%;
+}
+
+.venue-lightbox-thumb-stack:hover .stack-images img:nth-child(3) {
+    transform: rotate(4deg) scale(1.05);
+    left: 22%;
+}
+
+/* Badge jumlah gambar dalam stack */
+.venue-lightbox-thumb-stack .stack-count {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    font-size: 0.6rem;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 10px;
+    z-index: 10;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Badge video untuk stack */
+.venue-lightbox-thumb-stack .thumb-video-badge {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 28px;
+    height: 28px;
+    background: rgba(255, 0, 0, 0.85);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 12px;
+    border: 2px solid white;
+    z-index: 5;
+}
+
+/* ===== STACK UNTUK THUMBNAIL SEKUNDER ===== */
+.venue-lightbox-thumb-secondary-stack {
+    flex: 0 0 65px;
+    height: 45px;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+    position: relative;
+    background: #2a2a3e;
+    opacity: 0.7;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.venue-lightbox-thumb-secondary-stack:hover {
+    transform: scale(1.05);
+    border-color: rgba(255, 255, 255, 0.3);
+    opacity: 1;
+}
+
+.venue-lightbox-thumb-secondary-stack.active {
+    border-color: #f5b342;
+    box-shadow: 0 0 15px rgba(245, 179, 66, 0.3);
+    opacity: 1;
+}
+
+/* Gambar dalam stack sekunder */
+.venue-lightbox-thumb-secondary-stack .stack-images {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.venue-lightbox-thumb-secondary-stack .stack-images img {
+    position: absolute;
+    width: 65%;
+    height: 65%;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1.5px solid rgba(255, 255, 255, 0.12);
+    transition: all 0.3s ease;
+}
+
+.venue-lightbox-thumb-secondary-stack .stack-images img:nth-child(1) {
+    top: 8%;
+    left: 8%;
+    z-index: 3;
+    transform: rotate(-5deg);
+}
+
+.venue-lightbox-thumb-secondary-stack .stack-images img:nth-child(2) {
+    top: 18%;
+    left: 18%;
+    z-index: 2;
+    transform: rotate(3deg);
+}
+
+.venue-lightbox-thumb-secondary-stack .stack-images img:nth-child(3) {
+    top: 28%;
+    left: 28%;
+    z-index: 1;
+    transform: rotate(7deg);
+}
+
+/* Badge jumlah gambar untuk stack sekunder */
+.venue-lightbox-thumb-secondary-stack .stack-count {
+    position: absolute;
+    bottom: 1px;
+    right: 2px;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    font-size: 0.5rem;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 8px;
+    z-index: 10;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Badge video untuk stack sekunder */
+.venue-lightbox-thumb-secondary-stack .thumb-video-badge {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px;
+    height: 20px;
+    background: rgba(255, 0, 0, 0.85);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 9px;
+    border: 2px solid white;
+    z-index: 5;
+}
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 768px) {
+    .gallery-section {
+        padding: 20px 15px;
+        border-radius: 20px;
+    }
+    
+    .gallery-filter-bar {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 1.2rem;
+        border-radius: 20px;
+    }
+    
+    .gallery-filter-group {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.8rem;
+    }
+    
+    .gallery-filter-item select {
+        width: 100%;
+        min-width: unset;
+    }
+    
+    .gallery-btn-find {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .gallery-result-meta {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .gallery-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 1.2rem;
+    }
+    
+    .gallery-section-header h2 {
+        font-size: 2rem;
+    }
+    
+    .gallery-card .gallery-avatar {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .venue-lightbox-carousel-container {
+        height: 320px;
+    }
+    
+    .venue-lightbox-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 18px;
+    }
+    
+    .venue-lightbox-btn.prev {
+        left: 8px;
+    }
+    
+    .venue-lightbox-btn.next {
+        right: 8px;
+    }
+    
+    .venue-lightbox-thumbnails {
+        max-height: 200px;
+        padding: 10px 6px 6px 6px;
+    }
+    
+    .venue-lightbox-thumb {
+        flex: 0 0 65px;
+        height: 45px;
+    }
+    
+    .venue-lightbox-thumb-secondary {
+        flex: 0 0 50px;
+        height: 38px;
+    }
+    
+    .venue-lightbox-close {
+        width: 36px;
+        height: 36px;
+        font-size: 18px;
+        top: 10px;
+        right: 12px;
+    }
+    
+    .venue-lightbox-thumb-label {
+        font-size: 0.55rem;
+    }
+
+    .venue-lightbox-thumb-stack {
+        flex: 0 0 65px;
+        height: 45px;
+    }
+    
+    .venue-lightbox-thumb-stack .stack-images img {
+        width: 65%;
+        height: 65%;
+    }
+    
+    .venue-lightbox-thumb-secondary-stack {
+        flex: 0 0 50px;
+        height: 38px;
+    }
+    
+    .venue-lightbox-thumb-secondary-stack .stack-images img {
+        width: 60%;
+        height: 60%;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+    
+    .gallery-section {
+        padding: 16px 10px;
+        border-radius: 16px;
+    }
+    
+    .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 0.8rem;
+    }
+    
+    .gallery-section-header h2 {
+        font-size: 1.5rem;
+    }
+    
+    .gallery-card {
+        padding: 0.8rem 0.6rem 0.6rem;
+        border-radius: 16px;
+    }
+    
+    .gallery-card .gallery-avatar {
+        width: 50px;
+        height: 50px;
+        margin-bottom: 8px;
+        border-width: 2px;
+    }
+    
+    .gallery-card .gallery-name {
+        font-size: 0.85rem;
+    }
+    
+    .gallery-card .gallery-type {
+        font-size: 0.65rem;
+        padding: 0.15rem 0.7rem;
+    }
+    
+    .gallery-card .gallery-loc {
+        font-size: 0.7rem;
+    }
+    
+    .gallery-card .gallery-details {
+        font-size: 0.7rem;
+    }
+    
+    .gallery-card .venue-badge,
+    .gallery-card .guest-range {
+        font-size: 0.65rem;
+        padding: 0.15rem 0.6rem;
+    }
+    
+    .gallery-card .card-footer {
+        font-size: 0.7rem;
+    }
+    
+    .gallery-card .rating {
+        font-size: 0.7rem;
+    }
+    
+    .gallery-filter-bar {
+        padding: 0.8rem;
+        border-radius: 16px;
+    }
+    
+    .gallery-filter-item select {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.8rem;
+    }
+    
+    .gallery-btn-find {
+        padding: 0.5rem 1.5rem;
+        font-size: 0.85rem;
+    }
+    
+    .venue-lightbox-carousel-container {
+        height: 250px;
+    }
+    
+    .venue-lightbox-thumbnails {
+        max-height: 170px;
+        padding: 8px 4px 4px 4px;
+    }
+    
+    .venue-lightbox-thumb {
+        flex: 0 0 55px;
+        height: 40px;
+    }
+    
+    .venue-lightbox-thumb-secondary {
+        flex: 0 0 42px;
+        height: 32px;
+    }
+    
+    .venue-lightbox-btn {
+        width: 30px;
+        height: 30px;
+        font-size: 14px;
+    }
+    
+    .venue-lightbox-thumb-label {
+        font-size: 0.5rem;
+    }
+
+    .venue-lightbox-thumb-stack {
+        flex: 0 0 55px;
+        height: 40px;
+    }
+    
+    .venue-lightbox-thumb-stack .stack-images img {
+        width: 60%;
+        height: 60%;
+    }
+    
+    .venue-lightbox-thumb-secondary-stack {
+        flex: 0 0 42px;
+        height: 32px;
+    }
+    
+    .venue-lightbox-thumb-secondary-stack .stack-images img {
+        width: 55%;
+        height: 55%;
+    }
+}
+
+@media (max-width: 380px) {
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+}
